@@ -1,0 +1,1505 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "zh": "一點",
+   "source": "saved",
+   "exampleZh": "我要一點水，謝謝。",
+   "examplePinyin": "Wǒ yào yìdiǎn shuǐ, xièxie.",
+   "exampleEn": "I want a little water, thank you.",
+   "usage": "phrase · Picture one tiny dot: 點 is a dot, so 一點 is just one dot — only a little. Say yìdiǎn. · Here 一點 means 'a little', so 慢一點 is 'a little slower' (Can you speak a little more slowly?)."
+  },
+  {
+   "zh": "上",
+   "source": "saved",
+   "exampleZh": "書在桌上。",
+   "examplePinyin": "Shū zài zhuōshàng.",
+   "exampleEn": "The book is on the table.",
+   "usage": "location word · Picture the short top line floating up above the long line: 上 shàng is up or on top. · Here 上 comes after 捷運 and means on or in the MRT. (There are priority seats on the MRT.)"
+  },
+  {
+   "zh": "下雨",
+   "source": "curated",
+   "exampleZh": "下雨了，帶雨傘吧。",
+   "examplePinyin": "Xiàyǔ le, dài yǔsǎn ba.",
+   "exampleEn": "It's raining, take an umbrella.",
+   "usage": "下雨/下雪. 雨傘 measure word 把: 一把雨傘."
+  },
+  {
+   "zh": "不好意思",
+   "source": "curated",
+   "exampleZh": "不好意思，借過一下。",
+   "examplePinyin": "Bù hǎoyìsi, jièguò yíxià.",
+   "exampleEn": "Excuse me, let me pass.",
+   "usage": "Taiwan's all-purpose softener: excuse me / sorry / thanks-for-the-trouble. Use it a lot."
+  },
+  {
+   "zh": "不知道",
+   "source": "curated",
+   "exampleZh": "我不知道。",
+   "examplePinyin": "Wǒ bù zhīdào.",
+   "exampleEn": "I don't know.",
+   "usage": "不 + verb = not. 我不知道/我不認識他."
+  },
+  {
+   "zh": "不要",
+   "source": "curated",
+   "exampleZh": "不要辣，謝謝。",
+   "examplePinyin": "Búyào là, xièxie.",
+   "exampleEn": "No spice, thanks.",
+   "usage": "不要 + thing = I don't want it. 不要辣 / 不要香菜 (no cilantro) at night markets."
+  },
+  {
+   "zh": "中文",
+   "source": "curated",
+   "exampleZh": "我學中文。",
+   "examplePinyin": "Wǒ xué Zhōngwén.",
+   "exampleEn": "I study Chinese.",
+   "usage": "學 + subject: 學中文/學英文. 說中文 = speak Chinese."
+  },
+  {
+   "zh": "什麼意思",
+   "source": "curated",
+   "exampleZh": "這個字是什麼意思？",
+   "examplePinyin": "Zhège zì shì shénme yìsi?",
+   "exampleEn": "What does this character mean?",
+   "usage": "…是什麼意思？ = What does … mean? Perfect for KanDong moments."
+  },
+  {
+   "zh": "今天",
+   "source": "curated",
+   "exampleZh": "今天很熱。",
+   "examplePinyin": "Jīntiān hěn rè.",
+   "exampleEn": "It's hot today.",
+   "usage": "Time words go first: 今天/明天/昨天 + sentence."
+  },
+  {
+   "zh": "個",
+   "source": "saved",
+   "exampleZh": "我要一個便當，謝謝。",
+   "examplePinyin": "Wǒ yào yí gè biàndāng, xièxie.",
+   "exampleEn": "I would like one bento, thank you.",
+   "usage": "measure word · 個 is your safe go-to counting word: when you do not know a special measure word, try 一個 + noun. · Here 個 is the counting word after 這, making 這個便當 mean “this bento” (Can this bento be microwaved?)."
+  },
+  {
+   "zh": "借",
+   "source": "saved",
+   "exampleZh": "我想借一本書。",
+   "examplePinyin": "Wǒ xiǎng jiè yì běn shū.",
+   "exampleEn": "I want to borrow a book.",
+   "usage": "verb · Picture something passing between two people: 借你的筆記 is borrow your notes, and 借你一支筆 is lend you a pen. · Here 借 means to borrow something from another person (Can I borrow your notes?)."
+  },
+  {
+   "zh": "借過",
+   "source": "saved",
+   "exampleZh": "不好意思，借過一下，我要下捷運。",
+   "examplePinyin": "Bù hǎoyìsi, jièguò yíxià, wǒ yào xià jiéyùn.",
+   "exampleEn": "Excuse me, let me pass, I need to get off the MRT.",
+   "usage": "set phrase · Think “borrow a way past” — you borrow a little space from people to walk through. · Here 借過 is a polite way to ask people to let you walk past. (Excuse me, please let me pass.)"
+  },
+  {
+   "zh": "停車場",
+   "source": "curated",
+   "exampleZh": "停車場在哪裡？",
+   "examplePinyin": "Tíngchēchǎng zài nǎlǐ?",
+   "exampleEn": "Where is the parking lot?",
+   "usage": "停車 = park, 場 = place/field. 停車場 = parking lot."
+  },
+  {
+   "zh": "儲值",
+   "source": "saved",
+   "exampleZh": "請問，可以在這裡儲值嗎？",
+   "examplePinyin": "Qǐngwèn, kěyǐ zài zhèlǐ chǔzhí ma?",
+   "exampleEn": "Excuse me, can I top up my card here?",
+   "usage": "verb · Remember 儲 (store) + 值 (value): you store value — money — in your card. · Here it means putting money onto your EasyCard for later use (I want to top up my EasyCard)."
+  },
+  {
+   "zh": "光臨",
+   "source": "saved",
+   "exampleZh": "謝謝光臨，歡迎下次再來！",
+   "examplePinyin": "Xièxie guānglín, huānyíng xià cì zài lái!",
+   "exampleEn": "Thank you for coming — please come again next time!",
+   "usage": "verb (polite) · Picture a guest bringing light 光 as they arrive 臨 — their visit makes the shop shine, so you say 歡迎光臨! · Here 光臨 is a polite way to welcome a guest or customer who has come (Hello, welcome!)."
+  },
+  {
+   "zh": "內用",
+   "source": "saved",
+   "exampleZh": "我要內用，謝謝。",
+   "examplePinyin": "Wǒ yào nèiyòng, xièxie.",
+   "exampleEn": "I want to eat here, thanks.",
+   "usage": "verb · Think: 內 nèi = inside + 用 yòng = use — you use a seat inside to eat. · Here, 內用 means eating inside the shop (\"For here or to go?\")."
+  },
+  {
+   "zh": "公車",
+   "source": "curated",
+   "exampleZh": "這班公車到火車站嗎？",
+   "examplePinyin": "Zhè bān gōngchē dào huǒchēzhàn ma?",
+   "exampleEn": "Does this bus go to the train station?",
+   "usage": "Measure word 班 for scheduled trips: 這班公車, 下一班車."
+  },
+  {
+   "zh": "再說一次",
+   "source": "curated",
+   "exampleZh": "可以再說一次嗎？",
+   "examplePinyin": "Kěyǐ zài shuō yí cì ma?",
+   "exampleEn": "Can you say it again?",
+   "usage": "再 + verb + 一次 = do it once more."
+  },
+  {
+   "zh": "刷卡",
+   "source": "saved",
+   "exampleZh": "我沒有現金，我要刷卡。",
+   "examplePinyin": "Wǒ méiyǒu xiànjīn, wǒ yào shuā kǎ.",
+   "exampleEn": "I don't have cash. I want to pay by card.",
+   "usage": "verb · Picture swiping your 卡 — it sounds like 'card' — over the card machine. That's 刷卡! · Here 刷卡 means to pay with a credit or debit card. (Can I pay by card here?)"
+  },
+  {
+   "zh": "加油",
+   "source": "curated",
+   "exampleZh": "考試加油！",
+   "examplePinyin": "Kǎoshì jiāyóu!",
+   "exampleEn": "Good luck on the exam!",
+   "usage": "加油 = you can do it! Also literally add fuel at a gas station."
+  },
+  {
+   "zh": "加熱",
+   "source": "saved",
+   "exampleZh": "可以幫我把便當加熱嗎？",
+   "examplePinyin": "Kěyǐ bāng wǒ bǎ biàndāng jiārè ma?",
+   "exampleEn": "Can you help me heat up my bento?",
+   "usage": "verb · 加 means 'add' and 熱 means 'hot', so 加熱 is 'add heat' — easy to remember! · Here 加熱 means to warm up food in a microwave. (Can you help me heat this up in the microwave?)"
+  },
+  {
+   "zh": "半導體",
+   "source": "curated",
+   "exampleZh": "我學半導體設備工程。",
+   "examplePinyin": "Wǒ xué bàndǎotǐ shèbèi gōngchéng.",
+   "exampleEn": "I study semiconductor equipment engineering.",
+   "usage": "半導體 = semiconductor. 設備 = equipment. Your field!"
+  },
+  {
+   "zh": "博愛座",
+   "source": "saved",
+   "exampleZh": "請把博愛座讓給阿嬤。",
+   "examplePinyin": "Qǐng bǎ bó'ài zuò ràng gěi āmà.",
+   "exampleEn": "Please give the priority seat to Grandma.",
+   "usage": "noun · measure word: 一個 · Think 博愛 = 'broad love' + 座 = 'seat': a seat of love for others who need it. · Here, 博愛座 is the special seat for older people, pregnant women, or others who need it most. (The priority seat should be given to people who need it.)"
+  },
+  {
+   "zh": "厲害",
+   "source": "curated",
+   "exampleZh": "你中文說得好厲害！",
+   "examplePinyin": "Nǐ Zhōngwén shuō de hǎo lìhài!",
+   "exampleEn": "Your Chinese is amazing!",
+   "usage": "厲害 = impressive/amazing. 說得好 = speak well (得 complement)."
+  },
+  {
+   "zh": "口罩",
+   "source": "curated",
+   "exampleZh": "戴口罩比較好。",
+   "examplePinyin": "Dài kǒuzhào bǐjiào hǎo.",
+   "exampleEn": "Wearing a mask is better.",
+   "usage": "戴 = wear (hat/mask/glasses). Measure word 個/片."
+  },
+  {
+   "zh": "可以",
+   "source": "curated",
+   "exampleZh": "可以刷卡嗎？",
+   "examplePinyin": "Kěyǐ shuā kǎ ma?",
+   "exampleEn": "Can I pay by card?",
+   "usage": "可以 + verb + 嗎？ = Can I…? 可以拍照嗎？(Can I take a photo?)"
+  },
+  {
+   "zh": "台灣",
+   "source": "curated",
+   "exampleZh": "我住在台灣。",
+   "examplePinyin": "Wǒ zhù zài Táiwān.",
+   "exampleEn": "I live in Taiwan.",
+   "usage": "住在 + place = live in. 台灣人 = Taiwanese person."
+  },
+  {
+   "zh": "右轉",
+   "source": "curated",
+   "exampleZh": "請往右轉。",
+   "examplePinyin": "Qǐng wǎng yòu zhuǎn.",
+   "exampleEn": "Please turn right.",
+   "usage": "往右轉 = turn right. 直走 = go straight."
+  },
+  {
+   "zh": "司機",
+   "source": "curated",
+   "exampleZh": "司機，我要去機場。",
+   "examplePinyin": "Sījī, wǒ yào qù jīchǎng.",
+   "exampleEn": "Driver, to the airport please.",
+   "usage": "Call taxi drivers 司機大哥/司機先生 politely."
+  },
+  {
+   "zh": "吃素",
+   "source": "saved",
+   "exampleZh": "你吃素嗎？",
+   "examplePinyin": "Nǐ chī sù ma?",
+   "exampleEn": "Are you vegetarian?",
+   "usage": "verb · Picture a plain plate with only vegetables: 素 sù means plain, so 吃素 is eating plain vegetarian food. · Here 吃素 means to eat vegetarian food and not eat meat. (I am vegetarian.)"
+  },
+  {
+   "zh": "喜歡",
+   "source": "curated",
+   "exampleZh": "我喜歡吃雞排。",
+   "examplePinyin": "Wǒ xǐhuān chī jīpái.",
+   "exampleEn": "I like eating chicken cutlet.",
+   "usage": "喜歡 + verb/thing: 我喜歡台灣."
+  },
+  {
+   "zh": "在哪裡",
+   "source": "curated",
+   "exampleZh": "廁所在哪裡？",
+   "examplePinyin": "Cèsuǒ zài nǎlǐ?",
+   "exampleEn": "Where is the toilet?",
+   "usage": "Place + 在哪裡？ The answer usually starts with 在… (在二樓 = on the 2nd floor)."
+  },
+  {
+   "zh": "外帶",
+   "source": "curated",
+   "exampleZh": "我要外帶，謝謝。",
+   "examplePinyin": "Wǒ yào wàidài, xièxie.",
+   "exampleEn": "To go, thanks.",
+   "usage": "Answer to 內用還是外帶？ with just 外帶 or 內用."
+  },
+  {
+   "zh": "多少錢",
+   "source": "curated",
+   "exampleZh": "這個多少錢？",
+   "examplePinyin": "Zhège duōshǎo qián?",
+   "exampleEn": "How much is this?",
+   "usage": "這個/那個 + 多少錢？ Answer is a number + 元/塊 (塊 is spoken Taiwan style)."
+  },
+  {
+   "zh": "夜市",
+   "source": "curated",
+   "exampleZh": "夜市很熱鬧。",
+   "examplePinyin": "Yèshì hěn rènào.",
+   "exampleEn": "The night market is lively.",
+   "usage": "熱鬧 (rènào) = lively/bustling — not 旅行 (lǚxíng, trip)."
+  },
+  {
+   "zh": "大學",
+   "source": "curated",
+   "exampleZh": "我在正修科技大學學中文。",
+   "examplePinyin": "Wǒ zài Zhèngxiū Kējì Dàxué xué Zhōngwén.",
+   "exampleEn": "I study Chinese at Cheng Shiu University.",
+   "usage": "大學 = university. 科技大學 = university of science and technology."
+  },
+  {
+   "zh": "天氣",
+   "source": "curated",
+   "exampleZh": "今天天氣很好。",
+   "examplePinyin": "Jīntiān tiānqì hěn hǎo.",
+   "exampleEn": "The weather is nice today.",
+   "usage": "天氣 + adjective: 天氣很熱/下雨了."
+  },
+  {
+   "zh": "好吃",
+   "source": "curated",
+   "exampleZh": "這個很好吃！",
+   "examplePinyin": "Zhège hěn hǎochī!",
+   "exampleEn": "This is delicious!",
+   "usage": "好吃 food, 好喝 drinks, 好看 movies/scenery, 好聽 music. 好 + sense verb."
+  },
+  {
+   "zh": "好喝",
+   "source": "curated",
+   "exampleZh": "這杯茶很好喝。",
+   "examplePinyin": "Zhè bēi chá hěn hǎohē.",
+   "exampleEn": "This tea is delicious.",
+   "usage": "好喝 for drinks; 好吃 for food."
+  },
+  {
+   "zh": "學懂",
+   "source": "curated",
+   "exampleZh": "慢慢學，你會學懂的。",
+   "examplePinyin": "Mànman xué, nǐ huì xué dǒng de.",
+   "exampleEn": "Learn slowly, you'll get it.",
+   "usage": "學懂 = learn and understand — XueDong's name."
+  },
+  {
+   "zh": "學校",
+   "source": "curated",
+   "exampleZh": "我的學校在高雄。",
+   "examplePinyin": "Wǒ de xuéxiào zài Gāoxióng.",
+   "exampleEn": "My school is in Kaohsiung.",
+   "usage": "Measure word 間/所: 一間學校."
+  },
+  {
+   "zh": "學生",
+   "source": "curated",
+   "exampleZh": "我是學生。",
+   "examplePinyin": "Wǒ shì xuéshēng.",
+   "exampleEn": "I am a student.",
+   "usage": "我是 + identity. 我是菲律賓學生 = I'm a Filipino student."
+  },
+  {
+   "zh": "家",
+   "source": "curated",
+   "exampleZh": "我家在菲律賓。",
+   "examplePinyin": "Wǒ jiā zài Fēilǜbīn.",
+   "exampleEn": "My home is in the Philippines.",
+   "usage": "家 = home/family. 回家 = go home."
+  },
+  {
+   "zh": "小心",
+   "source": "curated",
+   "exampleZh": "小心，前面有車！",
+   "examplePinyin": "Xiǎoxīn, qiánmiàn yǒu chē!",
+   "exampleEn": "Careful, there's a car ahead!",
+   "usage": "小心 = be careful. 小心一點 = be a bit more careful."
+  },
+  {
+   "zh": "工作",
+   "source": "curated",
+   "exampleZh": "我在台灣工作。",
+   "examplePinyin": "Wǒ zài Táiwān gōngzuò.",
+   "exampleEn": "I work in Taiwan.",
+   "usage": "在 + place + verb: 在高雄工作/在學校學中文."
+  },
+  {
+   "zh": "工程師",
+   "source": "curated",
+   "exampleZh": "我想當設備工程師。",
+   "examplePinyin": "Wǒ xiǎng dāng shèbèi gōngchéngshī.",
+   "exampleEn": "I want to be an equipment engineer.",
+   "usage": "當 + job = become/work as. 工程師 = engineer."
+  },
+  {
+   "zh": "左轉",
+   "source": "curated",
+   "exampleZh": "往左轉就到了。",
+   "examplePinyin": "Wǎng zuǒ zhuǎn jiù dào le.",
+   "exampleEn": "Turn left and you're there.",
+   "usage": "往 + direction + 轉: 往左轉/往右轉. From your driving reel!"
+  },
+  {
+   "zh": "廁所",
+   "source": "curated",
+   "exampleZh": "請問廁所在哪裡？",
+   "examplePinyin": "Qǐngwèn cèsuǒ zài nǎlǐ?",
+   "exampleEn": "Excuse me, where is the toilet?",
+   "usage": "洗手間 is the politer word; 化妝室 on signs."
+  },
+  {
+   "zh": "影印",
+   "source": "saved",
+   "exampleZh": "請幫我影印一張。",
+   "examplePinyin": "Qǐng bāng wǒ yǐngyìn yì zhāng.",
+   "exampleEn": "Please photocopy one page for me.",
+   "usage": "verb · Think of an image (影) stamped (印) onto paper — that is a photocopy! · Here 影印 means to photocopy a page. (How much does it cost to photocopy one page?)"
+  },
+  {
+   "zh": "微波",
+   "source": "saved",
+   "exampleZh": "這個便當可以微波嗎？",
+   "examplePinyin": "Zhège biàndāng kěyǐ wéibō ma?",
+   "exampleEn": "Can this boxed meal be microwaved?",
+   "usage": "noun / verb · measure word: 一台微波爐 (one microwave oven) · Think “tiny waves”: 微 means tiny and 波 means wave, so 微波 is tiny waves that heat your food. · Here, 微波 means using a microwave to heat food (Can you help me heat it in the microwave?)."
+  },
+  {
+   "zh": "怎麼唸",
+   "source": "curated",
+   "exampleZh": "這個字怎麼唸？",
+   "examplePinyin": "Zhège zì zěnme niàn?",
+   "exampleEn": "How is this character pronounced?",
+   "usage": "怎麼唸 = how to pronounce. 怎麼寫 = how to write."
+  },
+  {
+   "zh": "怎麼走",
+   "source": "curated",
+   "exampleZh": "到夜市怎麼走？",
+   "examplePinyin": "Dào yèshì zěnme zǒu?",
+   "exampleEn": "How do I get to the night market?",
+   "usage": "到 + place + 怎麼走？ for walking directions."
+  },
+  {
+   "zh": "悠遊卡",
+   "source": "saved",
+   "exampleZh": "我可以用悠遊卡搭捷運嗎？",
+   "examplePinyin": "Wǒ kěyǐ yòng yōuyóu kǎ dā jiéyùn ma?",
+   "exampleEn": "Can I use an EasyCard to take the MRT?",
+   "usage": "noun · measure word: 一張 · Think 'easy travel card': 悠遊 is relaxed traveling, and 卡 is card — just tap and go! · Here it means the EasyCard you want to add money to (I want to top up my EasyCard)."
+  },
+  {
+   "zh": "慢慢說",
+   "source": "curated",
+   "exampleZh": "請慢慢說，我聽不懂。",
+   "examplePinyin": "Qǐng mànman shuō, wǒ tīng bù dǒng.",
+   "exampleEn": "Please speak slowly, I don't understand.",
+   "usage": "聽不懂 = can't understand by listening. 說慢一點 also works."
+  },
+  {
+   "zh": "我要",
+   "source": "curated",
+   "exampleZh": "我要一杯珍珠奶茶，少冰。",
+   "examplePinyin": "Wǒ yào yì bēi zhēnzhū nǎichá, shǎo bīng.",
+   "exampleEn": "I want a bubble tea, less ice.",
+   "usage": "我要 + number + measure word + thing. The ordering pattern for food and drinks."
+  },
+  {
+   "zh": "手機",
+   "source": "curated",
+   "exampleZh": "我的手機沒電了。",
+   "examplePinyin": "Wǒ de shǒujī méi diàn le.",
+   "exampleEn": "My phone is out of battery.",
+   "usage": "沒電了 = out of power. 充電 = charge. Measure word 支/台."
+  },
+  {
+   "zh": "捷運",
+   "source": "curated",
+   "exampleZh": "我搭捷運去學校。",
+   "examplePinyin": "Wǒ dā jiéyùn qù xuéxiào.",
+   "exampleEn": "I take the MRT to school.",
+   "usage": "搭 + vehicle: 搭捷運/搭公車/搭計程車. 捷運站 = MRT station."
+  },
+  {
+   "zh": "搭",
+   "source": "saved",
+   "exampleZh": "我搭公車去學校。",
+   "examplePinyin": "Wǒ dā gōngchē qù xuéxiào.",
+   "exampleEn": "I take the bus to school.",
+   "usage": "verb · Tap your 悠遊卡 — dā! — then ride. Remember: 搭 + vehicle, like 搭捷運, 搭公車, 搭飛機. · Here 搭 means to ride the MRT. (Can I use an EasyCard to ride the MRT?)"
+  },
+  {
+   "zh": "撞車",
+   "source": "saved",
+   "exampleZh": "前面撞車了，請小心。",
+   "examplePinyin": "Qiánmiàn zhuàng chē le, qǐng xiǎoxīn.",
+   "exampleEn": "There is a car crash ahead, please be careful.",
+   "usage": "verb · Picture the hand 扌 in 撞 pushing hard into a 車 car — hit a car, so it is a crash! · Here, 撞車 means a car crash or crashing a car (A car crash.)."
+  },
+  {
+   "zh": "旅行",
+   "source": "curated",
+   "exampleZh": "我喜歡去旅行。",
+   "examplePinyin": "Wǒ xǐhuān qù lǚxíng.",
+   "exampleEn": "I like traveling.",
+   "usage": "旅行 = trip/travel. Pair cue: trip = 旅行, party = 熱鬧."
+  },
+  {
+   "zh": "明天",
+   "source": "curated",
+   "exampleZh": "明天見！",
+   "examplePinyin": "Míngtiān jiàn!",
+   "exampleEn": "See you tomorrow!",
+   "usage": "明天見 = see you tomorrow. 等一下見 = see you in a bit."
+  },
+  {
+   "zh": "朋友",
+   "source": "curated",
+   "exampleZh": "他是我的朋友。",
+   "examplePinyin": "Tā shì wǒ de péngyǒu.",
+   "exampleEn": "He is my friend.",
+   "usage": "我的朋友. 跟朋友一起 = together with friends."
+  },
+  {
+   "zh": "歡迎光臨",
+   "source": "saved",
+   "exampleZh": "歡迎光臨，請進！",
+   "examplePinyin": "Huānyíng guānglín, qǐng jìn!",
+   "exampleEn": "Welcome, please come in!",
+   "usage": "set phrase · Picture a happy 歡 guest arriving 臨 through a bright 光 door — everyone says, “Welcome!” · Here it warmly welcomes a guest or customer who has just arrived (Hello, welcome!)."
+  },
+  {
+   "zh": "沒問題",
+   "source": "curated",
+   "exampleZh": "沒問題，交給我。",
+   "examplePinyin": "Méi wèntí, jiāo gěi wǒ.",
+   "exampleEn": "No problem, leave it to me.",
+   "usage": "沒問題 = no problem. 交給我 = leave it to me."
+  },
+  {
+   "zh": "沒關係",
+   "source": "curated",
+   "exampleZh": "沒關係，我可以等。",
+   "examplePinyin": "Méi guānxi, wǒ kěyǐ děng.",
+   "exampleEn": "It's okay, I can wait.",
+   "usage": "Reply to 不好意思/對不起: 沒關係 = no problem."
+  },
+  {
+   "zh": "煮飯",
+   "source": "saved",
+   "exampleZh": "你會煮飯嗎？",
+   "examplePinyin": "Nǐ huì zhǔfàn ma?",
+   "exampleEn": "Can you cook?",
+   "usage": "verb · Picture the fire dots 灬 under 煮 heating the rice 飯 — that is cooking a meal! · Here 煮飯 means to cook a meal for everyone. (How about I cook?)"
+  },
+  {
+   "zh": "熱鬧",
+   "source": "curated",
+   "exampleZh": "這個夜市很熱鬧。",
+   "examplePinyin": "Zhège yèshì hěn rènào.",
+   "exampleEn": "This night market is lively.",
+   "usage": "熱鬧 describes busy, festive places. Pair cue: party = 熱鬧, trip = 旅行."
+  },
+  {
+   "zh": "牛肉麵",
+   "source": "curated",
+   "exampleZh": "我要一碗牛肉麵，不要辣。",
+   "examplePinyin": "Wǒ yào yì wǎn niúròu miàn, búyào là.",
+   "exampleEn": "I want a bowl of beef noodles, not spicy.",
+   "usage": "Measure word 碗 for bowls of noodles/soup: 一碗牛肉麵."
+  },
+  {
+   "zh": "珍珠奶茶",
+   "source": "saved",
+   "exampleZh": "我喜歡喝珍珠奶茶。",
+   "examplePinyin": "Wǒ xǐhuān hē zhēnzhū nǎichá.",
+   "exampleEn": "I like drinking bubble tea.",
+   "usage": "noun · measure word: 一杯 · Picture precious pearls (珍珠) floating in milk tea (奶茶) — those \"pearls\" are the chewy black balls! · Here it means bubble tea with chewy tapioca pearls (\"I want a cup of bubble tea.\")."
+  },
+  {
+   "zh": "班",
+   "source": "saved",
+   "exampleZh": "下一班車幾點到？",
+   "examplePinyin": "Xià yì bān chē jǐ diǎn dào?",
+   "exampleEn": "What time does the next bus or train arrive?",
+   "usage": "measure word · Picture a timetable: each 班 is one scheduled trip, like 下一班車, the next bus or train. · Here 班 counts one scheduled vehicle trip. (Does this bus go to Taipei Main Station?)"
+  },
+  {
+   "zh": "現在",
+   "source": "curated",
+   "exampleZh": "現在幾點？",
+   "examplePinyin": "Xiànzài jǐ diǎn?",
+   "exampleEn": "What time is it now?",
+   "usage": "幾點 = what time. 三點半 = 3:30."
+  },
+  {
+   "zh": "現金",
+   "source": "curated",
+   "exampleZh": "我只有現金。",
+   "examplePinyin": "Wǒ zhǐyǒu xiànjīn.",
+   "exampleEn": "I only have cash.",
+   "usage": "只 = only. 我只有現金/我沒有現金."
+  },
+  {
+   "zh": "發票",
+   "source": "curated",
+   "exampleZh": "發票要存載具嗎？",
+   "examplePinyin": "Fāpiào yào cún zàijù ma?",
+   "exampleEn": "Receipt in the carrier?",
+   "usage": "Taiwan receipts are lottery tickets! 載具 = phone barcode carrier for e-receipts."
+  },
+  {
+   "zh": "直走",
+   "source": "curated",
+   "exampleZh": "直走五分鐘就到了。",
+   "examplePinyin": "Zhí zǒu wǔ fēnzhōng jiù dào le.",
+   "exampleEn": "Go straight for five minutes and you'll arrive.",
+   "usage": "直走 = go straight. Directions trio: 直走/左轉/右轉."
+  },
+  {
+   "zh": "看懂",
+   "source": "curated",
+   "exampleZh": "我看懂這個字了。",
+   "examplePinyin": "Wǒ kàn dǒng zhège zì le.",
+   "exampleEn": "I can read/understand this character now.",
+   "usage": "看懂 = understand by seeing/reading — this app's name! Pair: 聽懂 (hear), 學懂 (learn)."
+  },
+  {
+   "zh": "真的嗎",
+   "source": "curated",
+   "exampleZh": "真的嗎？太好了！",
+   "examplePinyin": "Zhēn de ma? Tài hǎo le!",
+   "exampleEn": "Really? That's great!",
+   "usage": "真的嗎？ = really? 太好了 = that's great."
+  },
+  {
+   "zh": "筆記",
+   "source": "saved",
+   "exampleZh": "我在做筆記。",
+   "examplePinyin": "Wǒ zài zuò bǐjì.",
+   "exampleEn": "I am taking notes.",
+   "usage": "noun · measure word: 一份 · Picture a pen (筆) writing down what you want to remember (記) — that is your 筆記! · Here 筆記 means the notes someone wrote in class. (Can I borrow your notes?)"
+  },
+  {
+   "zh": "等一下",
+   "source": "curated",
+   "exampleZh": "等一下，我馬上來。",
+   "examplePinyin": "Děng yíxià, wǒ mǎshàng lái.",
+   "exampleEn": "Wait a moment, I'm coming right away.",
+   "usage": "等一下 = wait a sec. 馬上 = right away."
+  },
+  {
+   "zh": "結帳",
+   "source": "saved",
+   "exampleZh": "不好意思，我要結帳。",
+   "examplePinyin": "Bùhǎoyìsi, wǒ yào jiézhàng.",
+   "exampleEn": "Excuse me, I'd like to pay the bill.",
+   "usage": "verb · Picture tying (結) the bill (帳) closed — you are done and ready to pay! · Here it means you want to pay and finish. (I'd like to pay the bill, thank you.)"
+  },
+  {
+   "zh": "老師",
+   "source": "curated",
+   "exampleZh": "老師，我有問題。",
+   "examplePinyin": "Lǎoshī, wǒ yǒu wèntí.",
+   "exampleEn": "Teacher, I have a question.",
+   "usage": "老師 is also a polite title for professionals in Taiwan."
+  },
+  {
+   "zh": "考試",
+   "source": "saved",
+   "exampleZh": "我明天有中文考試。",
+   "examplePinyin": "Wǒ míngtiān yǒu Zhōngwén kǎoshì.",
+   "exampleEn": "I have a Chinese exam tomorrow.",
+   "usage": "noun / verb · measure word: 一次 · Both 考 and 試 can mean “test,” so together they make a big test: an exam. You can do it! · Here 考試 means the exam you are going to take. (Good luck on your exam!)"
+  },
+  {
+   "zh": "聽懂",
+   "source": "curated",
+   "exampleZh": "我聽懂了。",
+   "examplePinyin": "Wǒ tīng dǒng le.",
+   "exampleEn": "I understood (what I heard).",
+   "usage": "聽懂 = understand by listening — TingDong's name! 看懂 = understand by reading/seeing."
+  },
+  {
+   "zh": "菲律賓",
+   "source": "curated",
+   "exampleZh": "我從菲律賓來。",
+   "examplePinyin": "Wǒ cóng Fēilǜbīn lái.",
+   "exampleEn": "I come from the Philippines.",
+   "usage": "從 + place + 來 = come from. 你從哪裡來？"
+  },
+  {
+   "zh": "藥局",
+   "source": "curated",
+   "exampleZh": "藥局有賣口罩。",
+   "examplePinyin": "Yàojú yǒu mài kǒuzhào.",
+   "exampleEn": "The pharmacy sells masks.",
+   "usage": "有賣 = sells (Taiwan style). 藥局 = pharmacy."
+  },
+  {
+   "zh": "袋子",
+   "source": "curated",
+   "exampleZh": "需要袋子嗎？",
+   "examplePinyin": "Xūyào dàizi ma?",
+   "exampleEn": "Do you need a bag?",
+   "usage": "需要…嗎？ = Do you need…? Bags cost NT$1-2 at convenience stores."
+  },
+  {
+   "zh": "試吃",
+   "source": "saved",
+   "exampleZh": "這裡的鳳梨酥可以試吃。",
+   "examplePinyin": "Zhèlǐ de fènglísū kěyǐ shìchī.",
+   "exampleEn": "You can taste a sample of the pineapple cakes here.",
+   "usage": "verb · Think try + eat: 試吃 is to try-eat, so you taste a little sample first. · Here 試吃 means trying a small taste of food before you buy it. (Can I have a taste?)"
+  },
+  {
+   "zh": "認識",
+   "source": "saved",
+   "exampleZh": "我不認識他。",
+   "examplePinyin": "Wǒ bù rènshì tā.",
+   "exampleEn": "I don't know him.",
+   "usage": "verb · Both characters have 言 (speech) on the left — you talk with people, and then you 認識 them! · Here 認識 means to meet and know a person. (I'm very happy to meet you.)"
+  },
+  {
+   "zh": "請問",
+   "source": "curated",
+   "exampleZh": "請問，捷運站在哪裡？",
+   "examplePinyin": "Qǐngwèn, jiéyùn zhàn zài nǎlǐ?",
+   "exampleEn": "Excuse me, where is the MRT station?",
+   "usage": "請問 + question = polite way to ask a stranger anything in Taiwan."
+  },
+  {
+   "zh": "謝謝",
+   "source": "curated",
+   "exampleZh": "謝謝你的幫忙。",
+   "examplePinyin": "Xièxie nǐ de bāngmáng.",
+   "exampleEn": "Thank you for your help.",
+   "usage": "Say 謝謝 after any help; add 你/您 for the person: 謝謝你. Reply: 不客氣 (you're welcome)."
+  },
+  {
+   "zh": "讓給",
+   "source": "saved",
+   "exampleZh": "我把座位讓給阿嬤。",
+   "examplePinyin": "Wǒ bǎ zuòwèi rànggěi āmà.",
+   "exampleEn": "I gave my seat to an elderly lady.",
+   "usage": "verb · Think “yield + give”: you step aside on the MRT and give your seat to someone else. · Here 讓給 means giving up the seat to someone else (Priority seats should be given to people who need them)."
+  },
+  {
+   "zh": "超商",
+   "source": "saved",
+   "exampleZh": "我去超商買咖啡。",
+   "examplePinyin": "Wǒ qù chāoshāng mǎi kāfēi.",
+   "exampleEn": "I'm going to the convenience store to buy coffee.",
+   "usage": "noun · measure word: 一間 · Think of 7-Eleven or FamilyMart on almost every corner in Taiwan — that small, always-open shop is a 超商! · Here, 超商 means a convenience store. (Can I pay by card at the convenience store?)"
+  },
+  {
+   "zh": "車",
+   "source": "saved",
+   "exampleZh": "我的車在前面。",
+   "examplePinyin": "Wǒ de chē zài qiánmiàn.",
+   "exampleEn": "My car is in front.",
+   "usage": "noun · measure word: 一輛 (一台車 is also common in Taiwan) · Picture 車 from above: the two long lines are the wheels, and the middle line joins them like an axle. · Here 車 means the bus you are asking about. (Does this bus go to Taipei Main Station?)"
+  },
+  {
+   "zh": "辛苦了",
+   "source": "curated",
+   "exampleZh": "辛苦了，謝謝你。",
+   "examplePinyin": "Xīnkǔ le, xièxie nǐ.",
+   "exampleEn": "Thanks for your hard work.",
+   "usage": "Say 辛苦了 to workers/helpers — very Taiwan, very appreciated."
+  },
+  {
+   "zh": "辣",
+   "source": "saved",
+   "exampleZh": "小辣就好，謝謝。",
+   "examplePinyin": "Xiǎo là jiù hǎo, xièxie.",
+   "exampleEn": "Just a little spicy is fine, thank you.",
+   "usage": "adjective · Think of là like the start of 'lava' — spicy food feels hot like lava in your mouth! · Here 辣 means 'spicy', so the person wants food with no spice (\"No spice, please. Thank you.\")."
+  },
+  {
+   "zh": "迷路",
+   "source": "saved",
+   "exampleZh": "我在夜市迷路了。",
+   "examplePinyin": "Wǒ zài yèshì mílù le.",
+   "exampleEn": "I got lost at the night market.",
+   "usage": "verb · Picture walking in circles on a 路 (road) feeling 迷 (confused) — you are lost! · Here 迷路 means the speaker got lost and cannot find the way. (I'm lost. Can you help me?)"
+  },
+  {
+   "zh": "醫院",
+   "source": "curated",
+   "exampleZh": "他去醫院看醫生。",
+   "examplePinyin": "Tā qù yīyuàn kàn yīshēng.",
+   "exampleEn": "He went to the hospital to see a doctor.",
+   "usage": "看醫生 = see a doctor (看 here = visit/consult)."
+  },
+  {
+   "zh": "雨傘",
+   "source": "saved",
+   "exampleZh": "今天下雨，我要帶雨傘。",
+   "examplePinyin": "Jīntiān xiàyǔ, wǒ yào dài yǔsǎn.",
+   "exampleEn": "It is raining today, so I need to bring an umbrella.",
+   "usage": "noun · measure word: 一把 · Picture raindrops in 雨 and a wide cover in 傘: together, they make a cover for the rain. · Here, 雨傘 means “umbrella” (Excuse me, do you sell umbrellas?)."
+  },
+  {
+   "zh": "電腦",
+   "source": "curated",
+   "exampleZh": "我用電腦工作。",
+   "examplePinyin": "Wǒ yòng diànnǎo gōngzuò.",
+   "exampleEn": "I work with a computer.",
+   "usage": "用 + tool + verb: 用手機拍照."
+  },
+  {
+   "zh": "需要",
+   "source": "saved",
+   "exampleZh": "我需要一杯水。",
+   "examplePinyin": "Wǒ xūyào yì bēi shuǐ.",
+   "exampleEn": "I need a glass of water.",
+   "usage": "verb · Picture the rain 雨 on top of 需 — when it rains, you need an umbrella! · Here 需要 means 'need', as the worker asks if you need a bag (Do you need a bag?)."
+  },
+  {
+   "zh": "高興",
+   "source": "saved",
+   "exampleZh": "我今天很高興。",
+   "examplePinyin": "Wǒ jīntiān hěn gāoxìng.",
+   "exampleEn": "I am very happy today.",
+   "usage": "adjective · 高 gāo means high, so 高興 is a high, lifted mood — you feel happy! · Here it means happy or glad about meeting someone (\"很高興認識你。\" = \"I'm very happy to meet you.\")."
+  },
+  {
+   "zh": "高雄",
+   "source": "curated",
+   "exampleZh": "高雄的天氣很熱。",
+   "examplePinyin": "Gāoxióng de tiānqì hěn rè.",
+   "exampleEn": "Kaohsiung weather is hot.",
+   "usage": "Your city! 高雄捷運 = Kaohsiung MRT (KMRT)."
+  }
+ ],
+ "corpus": [
+  {
+   "zh": "你好！",
+   "pinyin": "nǐ hǎo",
+   "en": "Hello!"
+  },
+  {
+   "zh": "早安",
+   "pinyin": "zǎo ān",
+   "en": "Good morning"
+  },
+  {
+   "zh": "你好嗎？",
+   "pinyin": "nǐ hǎo má",
+   "en": "How are you?"
+  },
+  {
+   "zh": "我很好，謝謝",
+   "pinyin": "wǒ hěn hǎo xiè xie",
+   "en": "I'm fine, thanks"
+  },
+  {
+   "zh": "你叫什麼名字？",
+   "pinyin": "nǐ jiào shén me míng zi",
+   "en": "What's your name?"
+  },
+  {
+   "zh": "我叫柯亞哲",
+   "pinyin": "wǒ jiào Kē Yà zhé",
+   "en": "My name is Ke Yazhe"
+  },
+  {
+   "zh": "很高興認識你",
+   "pinyin": "hěn gāo xìng rèn shi nǐ",
+   "en": "Nice to meet you"
+  },
+  {
+   "zh": "明天見！",
+   "pinyin": "míng tiān jiàn",
+   "en": "See you tomorrow!"
+  },
+  {
+   "zh": "請問，有水嗎？",
+   "pinyin": "qǐng wèn yǒu shuǐ má",
+   "en": "Excuse me, do you have water?"
+  },
+  {
+   "zh": "這個多少錢？",
+   "pinyin": "zhè ge duō shǎo Qián",
+   "en": "How much is this?"
+  },
+  {
+   "zh": "我要一杯咖啡",
+   "pinyin": "wǒ yāo yī bēi kā fēi",
+   "en": "I'd like a coffee"
+  },
+  {
+   "zh": "可以刷卡嗎？",
+   "pinyin": "kě yǐ shuā kǎ má",
+   "en": "Can I pay by card?"
+  },
+  {
+   "zh": "不用袋子，謝謝",
+   "pinyin": "bù yòng dài zi xiè xie",
+   "en": "No bag, thanks"
+  },
+  {
+   "zh": "可以加熱嗎？",
+   "pinyin": "kě yǐ jiā rè má",
+   "en": "Can you heat this up?"
+  },
+  {
+   "zh": "發票給你",
+   "pinyin": "fā piào gěi nǐ",
+   "en": "Here's the receipt (for you)"
+  },
+  {
+   "zh": "謝謝，掰掰！",
+   "pinyin": "xiè xie bāi bāi",
+   "en": "Thanks, bye-bye!"
+  },
+  {
+   "zh": "我要一碗牛肉麵",
+   "pinyin": "wǒ yāo yī wǎn niú ròu miàn",
+   "en": "I'd like a bowl of beef noodles"
+  },
+  {
+   "zh": "不要辣，謝謝",
+   "pinyin": "bù yào là xiè xie",
+   "en": "Not spicy, please"
+  },
+  {
+   "zh": "少冰，半糖",
+   "pinyin": "shǎo bīng bàn táng",
+   "en": "Less ice, half sugar"
+  },
+  {
+   "zh": "內用還是外帶？",
+   "pinyin": "nèi yòng hái shi wài dài",
+   "en": "For here or to go?"
+  },
+  {
+   "zh": "外帶，謝謝",
+   "pinyin": "wài dài xiè xie",
+   "en": "To go, thanks"
+  },
+  {
+   "zh": "再來一份水餃",
+   "pinyin": "zài lái yī fèn shuǐ jiǎo",
+   "en": "One more order of dumplings"
+  },
+  {
+   "zh": "買單，謝謝",
+   "pinyin": "mǎi dān xiè xie",
+   "en": "The bill, please"
+  },
+  {
+   "zh": "很好吃！",
+   "pinyin": "hěn hǎo chī",
+   "en": "It's delicious!"
+  },
+  {
+   "zh": "老師好",
+   "pinyin": "lǎo shī hǎo",
+   "en": "Hello, teacher"
+  },
+  {
+   "zh": "我聽不懂",
+   "pinyin": "wǒ tīng bu dǒng",
+   "en": "I don't understand (hearing)"
+  },
+  {
+   "zh": "請說慢一點",
+   "pinyin": "qǐng shuì màn yī diǎn",
+   "en": "Please speak slower"
+  },
+  {
+   "zh": "這是什麼意思？",
+   "pinyin": "zhè shì shén me yì si",
+   "en": "What does this mean?"
+  },
+  {
+   "zh": "考試是什麼時候？",
+   "pinyin": "kǎo shì shì shén me shí hou",
+   "en": "When is the exam?"
+  },
+  {
+   "zh": "我可以問問題嗎？",
+   "pinyin": "wǒ kě yǐ wèn wèn tí má",
+   "en": "May I ask a question?"
+  },
+  {
+   "zh": "作業寫完了",
+   "pinyin": "zuò yè xiě wán le",
+   "en": "Homework is done"
+  },
+  {
+   "zh": "下課了！",
+   "pinyin": "xià kè le",
+   "en": "Class is over!"
+  },
+  {
+   "zh": "請問捷運站在哪裡？",
+   "pinyin": "qǐng wèn jié yùn zhàn zài nǎ lǐ",
+   "en": "Where is the MRT station?"
+  },
+  {
+   "zh": "我要去高雄車站",
+   "pinyin": "wǒ yāo qù Gāo xióng chē zhàn",
+   "en": "I want to go to Kaohsiung Station"
+  },
+  {
+   "zh": "這班車到美麗島嗎？",
+   "pinyin": "zhè bān chē dào Měi lì Dǎo má",
+   "en": "Does this train go to Formosa Boulevard?"
+  },
+  {
+   "zh": "下一班幾點？",
+   "pinyin": "xià yī Bān jǐ diǎn",
+   "en": "What time is the next one?"
+  },
+  {
+   "zh": "悠遊卡可以嗎？",
+   "pinyin": "Yōu yóu Kǎ kě yǐ má",
+   "en": "Is EasyCard OK?"
+  },
+  {
+   "zh": "我要下車了",
+   "pinyin": "wǒ yāo xià chē le",
+   "en": "I'm getting off"
+  },
+  {
+   "zh": "往左轉",
+   "pinyin": "wǎng zuǒ zhuǎn",
+   "en": "Turn left"
+  },
+  {
+   "zh": "大概要多久？",
+   "pinyin": "dà gài yāo duō jiǔ",
+   "en": "About how long will it take?"
+  },
+  {
+   "zh": "一、二、三",
+   "pinyin": "yī èr Sān",
+   "en": "one, two, three"
+  },
+  {
+   "zh": "現在幾點？",
+   "pinyin": "xiàn zài jǐ diǎn",
+   "en": "What time is it now?"
+  },
+  {
+   "zh": "三點半",
+   "pinyin": "Sān diǎn bàn",
+   "en": "three thirty"
+  },
+  {
+   "zh": "今天星期幾？",
+   "pinyin": "jīn tiān xīng qī jǐ",
+   "en": "What day is it today?"
+  },
+  {
+   "zh": "明天",
+   "pinyin": "míng tiān",
+   "en": "tomorrow"
+  },
+  {
+   "zh": "昨天",
+   "pinyin": "zuó tiān",
+   "en": "yesterday"
+  },
+  {
+   "zh": "一個星期",
+   "pinyin": "yī ge xīng qī",
+   "en": "one week"
+  },
+  {
+   "zh": "多少錢？",
+   "pinyin": "duō shǎo Qián",
+   "en": "How much money?"
+  },
+  {
+   "zh": "歡迎光臨！",
+   "pinyin": "huān yíng guāng lín",
+   "en": "Welcome!"
+  },
+  {
+   "zh": "你好，我要一杯咖啡。",
+   "pinyin": "nǐ hǎo wǒ yāo yī bēi kā fēi",
+   "en": "Hi, I'd like a coffee."
+  },
+  {
+   "zh": "冰的還是熱的？",
+   "pinyin": "bīng de hái shi rè de",
+   "en": "Iced or hot?"
+  },
+  {
+   "zh": "冰的，少冰。",
+   "pinyin": "bīng de shǎo bīng",
+   "en": "Iced, less ice."
+  },
+  {
+   "zh": "一共五十元。",
+   "pinyin": "yī gòng wǔ shí Yuán",
+   "en": "That's NT$50 total."
+  },
+  {
+   "zh": "謝謝！",
+   "pinyin": "xiè xie",
+   "en": "Thank you!"
+  },
+  {
+   "zh": "要吃什麼？",
+   "pinyin": "yāo chī shén me",
+   "en": "What would you like?"
+  },
+  {
+   "zh": "一碗牛肉麵，不要辣。",
+   "pinyin": "yī wǎn niú ròu miàn bù yào là",
+   "en": "Beef noodles, not spicy."
+  },
+  {
+   "zh": "內用，謝謝。",
+   "pinyin": "nèi yòng xiè xie",
+   "en": "For here, thanks."
+  },
+  {
+   "zh": "好，馬上來。",
+   "pinyin": "hǎo mǎ shàng lái",
+   "en": "OK, coming right up."
+  },
+  {
+   "zh": "很好吃，謝謝！",
+   "pinyin": "hěn hǎo chī xiè xie",
+   "en": "Delicious, thanks!"
+  },
+  {
+   "zh": "不好意思，捷運站在哪裡？",
+   "pinyin": "bù hǎo yì si jié yùn zhàn zài nǎ lǐ",
+   "en": "Excuse me, where's the MRT?"
+  },
+  {
+   "zh": "往前走，右轉。",
+   "pinyin": "wǎng qián zǒu yòu zhuǎn",
+   "en": "Go straight, turn right."
+  },
+  {
+   "zh": "大概要走多久？",
+   "pinyin": "dà gài yāo zǒu duō jiǔ",
+   "en": "About how long a walk?"
+  },
+  {
+   "zh": "五分鐘就到了。",
+   "pinyin": "wǔ fēn zhōng jiù dào liǎo",
+   "en": "Five minutes and you're there."
+  },
+  {
+   "zh": "謝謝你！",
+   "pinyin": "xiè xie nǐ",
+   "en": "Thank you!"
+  },
+  {
+   "zh": "不客氣。",
+   "pinyin": "bù kè qi",
+   "en": "You're welcome."
+  },
+  {
+   "zh": "大家早安！",
+   "pinyin": "dà jiā zǎo ān",
+   "en": "Good morning everyone!"
+  },
+  {
+   "zh": "老師早安。",
+   "pinyin": "lǎo shī zǎo ān",
+   "en": "Good morning, teacher."
+  },
+  {
+   "zh": "昨天學了什麼？",
+   "pinyin": "zuó tiān xué le shén me",
+   "en": "What did we learn yesterday?"
+  },
+  {
+   "zh": "我聽不懂，請說慢一點。",
+   "pinyin": "wǒ tīng bu dǒng qǐng shuì màn yī diǎn",
+   "en": "I don't understand, slower please."
+  },
+  {
+   "zh": "好，沒問題。",
+   "pinyin": "hǎo méi wèn tí",
+   "en": "OK, no problem."
+  },
+  {
+   "zh": "謝謝老師。",
+   "pinyin": "xiè xie lǎo shī",
+   "en": "Thanks, teacher."
+  },
+  {
+   "zh": "你好，你叫什麼名字？",
+   "pinyin": "nǐ hǎo nǐ jiào shén me míng zi",
+   "en": "Hi, what's your name?"
+  },
+  {
+   "zh": "我叫柯亞哲。",
+   "pinyin": "wǒ jiào Kē Yà zhé",
+   "en": "I'm Ke Yazhe."
+  },
+  {
+   "zh": "你從哪裡來？",
+   "pinyin": "nǐ Cóng nǎ lǐ lái",
+   "en": "Where are you from?"
+  },
+  {
+   "zh": "我從菲律賓來。",
+   "pinyin": "wǒ Cóng Fēi lǜ bīn lái",
+   "en": "I'm from the Philippines."
+  },
+  {
+   "zh": "很高興認識你！",
+   "pinyin": "hěn gāo xìng rèn shi nǐ",
+   "en": "Nice to meet you!"
+  },
+  {
+   "zh": "我也是！",
+   "pinyin": "wǒ Yě shì",
+   "en": "Me too!"
+  },
+  {
+   "zh": "要喝什麼？",
+   "pinyin": "yāo hē shén me",
+   "en": "What would you like to drink?"
+  },
+  {
+   "zh": "一杯珍珠奶茶。",
+   "pinyin": "yī bēi zhēn zhū nǎi chá",
+   "en": "One bubble tea."
+  },
+  {
+   "zh": "甜度冰塊？",
+   "pinyin": "tián dù bīng kuài",
+   "en": "Sweetness and ice?"
+  },
+  {
+   "zh": "半糖，少冰。",
+   "pinyin": "bàn táng shǎo bīng",
+   "en": "Half sugar, less ice."
+  },
+  {
+   "zh": "六十元，謝謝。",
+   "pinyin": "liù shí Yuán xiè xie",
+   "en": "NT$60, thanks."
+  },
+  {
+   "zh": "給你，謝謝！",
+   "pinyin": "gěi nǐ xiè xie",
+   "en": "Here you go, thanks!"
+  },
+  {
+   "zh": "我不知道這裡要放什麼。",
+   "pinyin": "Wǒ bù zhīdào zhèlǐ yào fàng shénme.",
+   "en": "I don't know what to put here."
+  },
+  {
+   "zh": "聽懂",
+   "pinyin": "tīng dǒng",
+   "en": "to understand what you hear"
+  },
+  {
+   "zh": "他以前在餐廳工作過",
+   "pinyin": "Tā yǐqián zài cāntīng gōngzuòguò.",
+   "en": "He has worked at a restaurant before."
+  },
+  {
+   "zh": "你們是怎麼認識的？",
+   "pinyin": "Nǐmen shì zěnme rènshì de?",
+   "en": "How did you meet each other?"
+  },
+  {
+   "zh": "他下週要跟朋友去跨年",
+   "pinyin": "Tā xiàzhōu yào gēn péngyǒu qù kuànián",
+   "en": "He's going to ring in the New Year with friends next week."
+  },
+  {
+   "zh": "小明在圖書館準備考試",
+   "pinyin": "Xiǎomíng zài túshūguǎn zhǔnbèi kǎoshì",
+   "en": "Xiaoming is preparing for an exam at the library."
+  },
+  {
+   "zh": "我們常用手機上網聊天",
+   "pinyin": "Wǒmen cháng yòng shǒujī shàngwǎng liáotiān",
+   "en": "We often use our phones to chat online."
+  },
+  {
+   "zh": "他在做功課",
+   "pinyin": "Tā zài zuò gōngkè",
+   "en": "He is doing his homework."
+  },
+  {
+   "zh": "你應該多休息",
+   "pinyin": "nǐ yīng gāi duō xiū xí",
+   "en": "You should get more rest."
+  },
+  {
+   "zh": "請往右轉",
+   "pinyin": "qǐng wǎng yòu zhuǎn",
+   "en": "Please turn right."
+  },
+  {
+   "zh": "百貨公司快要關了",
+   "pinyin": "Bǎihuò gōngsī kuàiyào guān le.",
+   "en": "The department store is about to close."
+  },
+  {
+   "zh": "認識",
+   "pinyin": "rènshì",
+   "en": "to know (a person); to recognize"
+  },
+  {
+   "zh": "跨年",
+   "pinyin": "kuà nián",
+   "en": "to ring in the New Year; New Year's Eve countdown"
+  },
+  {
+   "zh": "參觀",
+   "pinyin": "cānguān",
+   "en": "to visit; to tour (a museum, exhibition, etc.)"
+  },
+  {
+   "zh": "準備考試",
+   "pinyin": "zhǔnbèi kǎoshì",
+   "en": "to prepare for an exam"
+  },
+  {
+   "zh": "熱鬧",
+   "pinyin": "rènào",
+   "en": "lively and bustling"
+  },
+  {
+   "zh": "戴口罩",
+   "pinyin": "dài kǒuzhào",
+   "en": "to wear a mask"
+  },
+  {
+   "zh": "旅行",
+   "pinyin": "lǚxíng",
+   "en": "to travel; travel, a trip"
+  },
+  {
+   "zh": "交卷",
+   "pinyin": "jiāo juàn",
+   "en": "to hand in an exam paper"
+  },
+  {
+   "zh": "聰明",
+   "pinyin": "cōngmíng",
+   "en": "smart; clever; intelligent"
+  },
+  {
+   "zh": "準時",
+   "pinyin": "zhǔnshí",
+   "en": "on time; punctual"
+  },
+  {
+   "zh": "裙子",
+   "pinyin": "qúnzi",
+   "en": "skirt"
+  },
+  {
+   "zh": "我跟朋友",
+   "pinyin": "wǒ gēn péngyǒu",
+   "en": "My friend and I"
+  },
+  {
+   "zh": "週",
+   "pinyin": "zhōu",
+   "en": "week"
+  },
+  {
+   "zh": "圖書館",
+   "pinyin": "túshūguǎn",
+   "en": "library"
+  },
+  {
+   "zh": "考試",
+   "pinyin": "kǎoshì",
+   "en": "exam; to take an exam"
+  },
+  {
+   "zh": "需要",
+   "pinyin": "xūyào",
+   "en": "to need; need"
+  },
+  {
+   "zh": "左轉",
+   "pinyin": "zuǒ zhuǎn",
+   "en": "to turn left"
+  },
+  {
+   "zh": "右轉",
+   "pinyin": "yòu zhuǎn",
+   "en": "to turn right"
+  },
+  {
+   "zh": "小心",
+   "pinyin": "xiǎo xīn",
+   "en": "to be careful"
+  },
+  {
+   "zh": "馬路",
+   "pinyin": "mǎ lù",
+   "en": "street"
+  },
+  {
+   "zh": "停車場",
+   "pinyin": "tíng chē chǎng",
+   "en": "parking lot"
+  },
+  {
+   "zh": "司機",
+   "pinyin": "sī jī",
+   "en": "chauffeur; driver"
+  },
+  {
+   "zh": "撞車",
+   "pinyin": "zhuàng chē",
+   "en": "to crash (into another car)"
+  },
+  {
+   "zh": "看看",
+   "pinyin": "kàn kan",
+   "en": "to take a look at"
+  },
+  {
+   "zh": "害怕",
+   "pinyin": "hài pà",
+   "en": "to be afraid; to be scared"
+  },
+  {
+   "zh": "朋友",
+   "pinyin": "péng you",
+   "en": "friend"
+  },
+  {
+   "zh": "餐廳",
+   "pinyin": "cān tīng",
+   "en": "dining hall"
+  },
+  {
+   "zh": "附近",
+   "pinyin": "fù jìn",
+   "en": "nearby; neighboring"
+  },
+  {
+   "zh": "好吃",
+   "pinyin": "hǎo chī",
+   "en": "tasty; delicious"
+  },
+  {
+   "zh": "後院",
+   "pinyin": "hòu yuàn",
+   "en": "rear court"
+  },
+  {
+   "zh": "發生",
+   "pinyin": "fā shēng",
+   "en": "to happen; to occur; to take place; to arise (e.g. 發生問題|发生问题[fa1 sheng1 wen4 ti2] \"a problem arises\")"
+  },
+  {
+   "zh": "什麼",
+   "pinyin": "shén me",
+   "en": "what?"
+  },
+  {
+   "zh": "知道",
+   "pinyin": "zhī dào",
+   "en": "to know; to become aware of"
+  },
+  {
+   "zh": "找到",
+   "pinyin": "zhǎo dào",
+   "en": "to find"
+  },
+  {
+   "zh": "小狗",
+   "pinyin": "xiǎo gǒu",
+   "en": "pup; puppy"
+  },
+  {
+   "zh": "可愛",
+   "pinyin": "kě ài",
+   "en": "adorable"
+  },
+  {
+   "zh": "嗨",
+   "pinyin": "hāi",
+   "en": "oh alas"
+  },
+  {
+   "zh": "今天",
+   "pinyin": "jīn tiān",
+   "en": "today"
+  },
+  {
+   "zh": "學習",
+   "pinyin": "xué xí",
+   "en": "to learn; to study"
+  },
+  {
+   "zh": "中文",
+   "pinyin": "Zhōng wén",
+   "en": "Chinese language"
+  },
+  {
+   "zh": "椰子",
+   "pinyin": "yē zi",
+   "en": "a coconut palm"
+  },
+  {
+   "zh": "去",
+   "pinyin": "qù",
+   "en": "to go"
+  },
+  {
+   "zh": "摘",
+   "pinyin": "zhāi",
+   "en": "to take; to pick (flowers, fruit etc); to pluck; to remove; to take off (glasses, hat etc)"
+  },
+  {
+   "zh": "好喝",
+   "pinyin": "hǎo hē",
+   "en": "tasty (drinks)"
+  }
+ ]
+}

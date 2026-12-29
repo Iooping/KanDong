@@ -1,0 +1,6 @@
+*.keystore
+build-scratch/
+dist/
+.gradle/
+local.properties
+*.apk

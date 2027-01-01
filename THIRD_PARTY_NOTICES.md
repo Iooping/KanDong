@@ -16,3 +16,7 @@
 - **Kotlin / kotlinx-coroutines**: Apache License 2.0 (JetBrains).
 - Example sentences: Curated Taiwan daily-life examples written
   for this app.
+- **Firebase Authentication / Cloud Firestore** (account sign-in
+  and profile dates only, via REST) and **AndroidX Credential
+  Manager / Google ID** (Google sign-in): Google services, used
+  under their respective terms. No scan content is sent to them.

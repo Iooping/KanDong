@@ -7,18 +7,22 @@ import java.util.zip.GZIPInputStream
 import org.json.JSONObject
 
 data class DictEntry(val zh: String, val pinyinNum: String, val defs: String) {
-    val pinyin: String get() = PinyinZhuyin.pinyin(pinyinNum)
-    val zhuyin: String get() = PinyinZhuyin.zhuyin(pinyinNum)
-    val en: String get() = defs.split("/").map { it.trim() }
-        .firstOrNull { it.isNotEmpty() && !it.startsWith("CL:") }.orEmpty()
+    // v0.4: cached — panel recomposes/accesses these repeatedly and
+    // the old getters re-split defs + re-ran a Regex every access.
+    val pinyin: String by lazy { PinyinZhuyin.pinyin(pinyinNum) }
+    val zhuyin: String by lazy { PinyinZhuyin.zhuyin(pinyinNum) }
+    val en: String by lazy { defs.split("/").map { it.trim() }
+        .firstOrNull { it.isNotEmpty() && !it.startsWith("CL:") }.orEmpty() }
     /** Measure words from CC-CEDICT CL:個|个[ge4] notation, Traditional only. */
-    val measureWords: List<String> get() =
-        Regex("""CL:([^/]+)""").find(defs)?.groupValues?.get(1)
+    val measureWords: List<String> by lazy {
+        CL_REGEX.find(defs)?.groupValues?.get(1)
             ?.split(",")?.map { it.substringBefore("|").substringBefore("[").trim() }
             ?.filter { it.isNotEmpty() } ?: emptyList()
-    val allDefs: String get() = defs.split("/")
+    }
+    val allDefs: String by lazy { defs.split("/")
         .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("CL:") }
-        .joinToString("; ")
+        .joinToString("; ") }
+    companion object { private val CL_REGEX = Regex("""CL:([^/]+)""") }
 }
 
 object PinyinZhuyin {
@@ -102,6 +106,17 @@ object PinyinZhuyin {
 class Dictionary {
     val entries = ArrayList<DictEntry>(130000)
     private val byZh = HashMap<String, DictEntry>()
+    // v0.4: LRU caches — live OCR repeats the same text many times;
+    // never re-segment / re-lookup unchanged text.
+    private val segmentCache = object : LinkedHashMap<String, List<Token>>(
+        64, 0.75f, true) {
+        override fun removeEldestEntry(
+            e: MutableMap.MutableEntry<String, List<Token>>) = size > 64
+    }
+    fun segmentCached(text: String): List<Token> =
+        synchronized(segmentCache) {
+            segmentCache.getOrPut(text) { segmentTokens(this, text) }
+        }
     @Volatile var loaded = false
 
     fun load(input: InputStream) {
@@ -178,6 +193,7 @@ data class WordExample(
 
 class Examples {
     private val byZh = HashMap<String, WordExample>()
+    private val forWordCache = HashMap<String, WordExample?>()
     private val corpus = ArrayList<Triple<String, String, String>>()
     @Volatile var loaded = false
 
@@ -202,10 +218,16 @@ class Examples {
 
     /**
      * Best bundled example for [entry]: curated/saved entry first, then a
-     * real phrase from the bundled phrase corpus containing the word. Null when
+     * real phrase from the XueDong corpus containing the word. Null when
      * nothing bundled exists — the UI says so instead of faking one.
      */
     fun forWord(entry: DictEntry): WordExample? {
+        if (forWordCache.containsKey(entry.zh)) return forWordCache[entry.zh]
+        val result = forWordUncached(entry)
+        forWordCache[entry.zh] = result
+        return result
+    }
+    private fun forWordUncached(entry: DictEntry): WordExample? {
         byZh[entry.zh]?.let { if (it.exampleZh.isNotBlank()) return it }
         val hit = corpus.filter { entry.zh in it.first && it.first != entry.zh }
             .minByOrNull { it.first.length }
@@ -267,7 +289,7 @@ fun segmentTokens(dict: Dictionary, text: String): List<Token> {
 }
 
 // ---------------- Calm-mode OCR stabilization (v0.2) ----------------
-// Calm mode: whole-page OCR flooding
+// Tester feedback on v0.1: "its like over stimulating" — whole-page OCR flooding
 // the SEEN area, panel changing every frame. These pure helpers make
 // recognition calm: clean garble, require stability before display,
 // and keep the selected word put until the user asks for a rescan.
@@ -275,6 +297,7 @@ fun segmentTokens(dict: Dictionary, text: String): List<Token> {
 private fun isCjk(c: Char): Boolean =
     c in '㐀'..'䶿' || c in '一'..'鿿' || c in '豈'..'﫿'
 
+private val MULTI_SPACE = Regex(" +")
 private val OCR_PUNCT = "，。！？、；：「」『』（）·…—"
 
 /**
@@ -287,7 +310,7 @@ private val OCR_PUNCT = "，。！？、；：「」『』（）·…—"
 fun cleanOcrText(raw: String, spanLines: Boolean): String {
     val lines = raw.lines().map { line ->
         line.filter { isCjk(it) || it in OCR_PUNCT || it.isDigit() || it == ' ' }
-            .replace(Regex(" +"), " ").trim()
+            .replace(MULTI_SPACE, " ").trim()
             .trim(' ', '，', '、', '；', '：')
     }.filter { line ->
         val cjk = line.count { isCjk(it) }
@@ -318,17 +341,29 @@ fun textSimilarity(a: String, b: String): Float {
 }
 
 /**
- * Debounces live OCR: a candidate must repeat (exactly or near-exactly,
- * similarity >= 0.85) across [requiredFrames] frames, or hold for
- * [stableMs] across at least 2 frames, before it becomes the stable
- * display text. Empty/garbled frames are ignored and the last stable
- * result is held through motion blur — the UI never churns per frame.
+ * Debounces live OCR (v0.4 fast path). Tester feedback: recognition "takes a
+ * lot of time" — v0.3 waited for 3 frames at a 300ms throttle
+ * (~0.9-1.5s after aiming) before showing anything. Now:
+ *  - the FIRST clean candidate is exposed immediately as
+ *    [provisionalText] so the UI can show it in a lighter style and
+ *    pre-select its first word within one OCR pass;
+ *  - confirmation needs only a 2nd similar frame (similarity
+ *    >= 0.85), or holding [stableMs] across >= 2 frames — with the
+ *    adaptive ~80-180ms analysis interval that is typically one
+ *    extra frame, not two;
+ *  - empty/garbled frames are ignored and the last stable result
+ *    is held through motion blur — calm anti-jitter is kept: the
+ *    stable text/panel never churn per frame, provisional only
+ *    replaces provisional until confirmed.
  */
 class OcrStabilizer(
-    private val requiredFrames: Int = 3,
-    private val stableMs: Long = 600
+    private val requiredFrames: Int = 2,
+    private val stableMs: Long = 250
 ) {
     var stableText: String = ""
+        private set
+    /** Latest unconfirmed candidate ("" when none / already stable). */
+    var provisionalText: String = ""
         private set
     private var candidate: String = ""
     private var candidateCount: Int = 0
@@ -339,14 +374,15 @@ class OcrStabilizer(
         get() = candidate.isNotEmpty() && candidate != stableText
 
     /**
-     * Feed one raw OCR frame. Returns the newly stabilized text when it
-     * changes, or null when nothing should change on screen.
+     * Feed one raw OCR frame. Returns the newly stabilized text when
+     * it changes, or null. Read [provisionalText] after feeding for
+     * the instant (unconfirmed) result.
      */
     fun feed(raw: String, spanLines: Boolean, nowMs: Long): String? {
         val cleaned = cleanOcrText(raw, spanLines)
-        if (cleaned.isEmpty()) return null  // blur/garble: hold last stable
+        if (cleaned.isEmpty()) return null  // blur/garble: hold last
         if (cleaned == stableText) {
-            candidate = ""; candidateCount = 0
+            candidate = ""; candidateCount = 0; provisionalText = ""
             return null
         }
         if (candidate.isNotEmpty() &&
@@ -356,11 +392,12 @@ class OcrStabilizer(
         } else {
             candidate = cleaned; candidateCount = 1; candidateSince = nowMs
         }
+        provisionalText = candidate
         val heldLongEnough = candidateCount >= 2 &&
             nowMs - candidateSince >= stableMs
         if (candidateCount >= requiredFrames || heldLongEnough) {
             stableText = candidate
-            candidate = ""; candidateCount = 0
+            candidate = ""; candidateCount = 0; provisionalText = ""
             return stableText
         }
         return null
@@ -369,11 +406,14 @@ class OcrStabilizer(
     /** Explicit capture (photo/gallery): accept immediately. */
     fun forceStable(text: String): String {
         stableText = text; candidate = ""; candidateCount = 0
+        provisionalText = ""
         return stableText
     }
 
     /** Box moved / mode changed: forget the pending candidate only. */
-    fun resetCandidate() { candidate = ""; candidateCount = 0 }
+    fun resetCandidate() {
+        candidate = ""; candidateCount = 0; provisionalText = ""
+    }
 }
 
 /** True when the scan box moved/resized enough to mean "new target". */
@@ -403,6 +443,10 @@ class SelectionGate {
 
     fun onManualTap() { locked = true }
 
+    /** v0.4: may a provisional result pre-select a word (no lock)? */
+    fun canAutoSelect(hasSelection: Boolean): Boolean =
+        !locked || !hasSelection
+
     /** "Scan again" / mode change: next stable result may auto-select. */
     fun armRescan(box: FloatArray) {
         locked = false; anchorBox = box.copyOf()
@@ -422,7 +466,7 @@ class SelectionGate {
 }
 
 // ---------------- Free scan-box geometry + vertical text (v0.3) ----------------
-// Free box: vertical writing can
+// Tester feedback: "the focus should be adjustable freely so vertical writing can
 // also be scanned." The box may take any aspect ratio — wide slim for a
 // horizontal line, tall narrow for a top-to-bottom column （直式）.
 
@@ -504,3 +548,252 @@ fun isVerticalBox(box: FloatArray, previewAspect: Float): Boolean =
  */
 fun verticalOcrBox(box: FloatArray): FloatArray =
     floatArrayOf(box[1], 1f - box[2], box[3], 1f - box[0])
+
+// ---------------- Recognition speed (v0.4) ----------------
+// Tester feedback: "看懂 takes a lot of time to recognize the character".
+// v0.3 budget after aiming: up to 300ms throttle wait + full-frame
+// OCR + 2 more throttled frames for stabilization. v0.4: adaptive
+// interval, crop-to-box OCR (Y-plane only), provisional on frame 1,
+// confirm on frame 2.
+
+/**
+ * Adaptive analysis interval: small one-line boxes OCR fast, so run
+ * often; big span-lines boxes cost more per pass, so space them.
+ * The analyzer also never overlaps passes and CameraX
+ * KEEP_ONLY_LATEST drops stale frames, so this is a floor, not a
+ * queue. [boxArea] is the scan-box area as a fraction of preview.
+ */
+fun analysisIntervalMs(boxArea: Float, spanLines: Boolean): Long = when {
+    spanLines || boxArea > 0.35f -> 180L
+    boxArea > 0.18f -> 120L
+    else -> 80L
+}
+
+/**
+ * Scan-box fractions (upright preview space) -> crop fractions in
+ * the camera sensor bitmap, given [rotationDegrees] (clockwise
+ * rotation needed to make the sensor image upright). Inverse of
+ * the upright rotation for each quarter turn. A small pad is added
+ * first (preview FILL_CENTER vs analysis aspect mismatch, and
+ * characters touching the box edge OCR poorly).
+ */
+fun sensorCropFractions(
+    box: FloatArray, rotationDegrees: Int,
+    padX: Float = 0.03f, padY: Float = 0.05f
+): FloatArray {
+    val l = (box[0] - padX).coerceIn(0f, 1f)
+    val t = (box[1] - padY).coerceIn(0f, 1f)
+    val r = (box[2] + padX).coerceIn(0f, 1f)
+    val b = (box[3] + padY).coerceIn(0f, 1f)
+    return when (((rotationDegrees % 360) + 360) % 360) {
+        90 -> floatArrayOf(t, 1f - r, b, 1f - l)
+        180 -> floatArrayOf(1f - r, 1f - b, 1f - l, 1f - t)
+        270 -> floatArrayOf(1f - b, l, 1f - t, r)
+        else -> floatArrayOf(l, t, r, b)
+    }
+}
+
+/**
+ * Pixel crop rect (left, top, width, height) for [fractions] of a
+ * [imgW]x[imgH] frame, clamped, with a sampling [step] so the
+ * cropped OCR image's long edge stays <= [maxLongEdge] (native res
+ * for normal one-line boxes; only huge span boxes downscale).
+ * Returns intArrayOf(left, top, width, height, step).
+ */
+fun cropPixels(
+    fractions: FloatArray, imgW: Int, imgH: Int,
+    maxLongEdge: Int = 1280
+): IntArray {
+    val left = (fractions[0] * imgW).toInt().coerceIn(0, imgW - 1)
+    val top = (fractions[1] * imgH).toInt().coerceIn(0, imgH - 1)
+    val right = (fractions[2] * imgW).toInt().coerceIn(left + 1, imgW)
+    val bottom = (fractions[3] * imgH).toInt().coerceIn(top + 1, imgH)
+    val w = right - left; val h = bottom - top
+    var step = 1
+    while (maxOf(w, h) / step > maxLongEdge) step++
+    return intArrayOf(left, top, w, h, step)
+}
+
+// ---------------- Accurate focus box + 1s cadence (v0.7) ----------------
+// Tester feedback: "make sure that the focus box is accurate" + realtime
+// characters "refresh every 1 second not every instant ... switching
+// very fast" (messy).
+//
+// Why the box was inaccurate: PreviewView is FILL_CENTER — the
+// visible preview is a CENTER CROP of the upright camera image
+// whenever preview aspect != image aspect (the minimized preview is
+// near-square, analysis is 720p). v0.4-v0.6 treated box fractions of
+// the preview as fractions of the whole image, so the OCR crop was
+// systematically offset/scaled vs the box the user saw. The mapping
+// below goes preview -> visible window of upright image -> sensor.
+
+/**
+ * Fraction window (l,t,r,b) of the upright camera image actually
+ * visible in a FILL_CENTER preview. [previewAspect] and
+ * [imageAspect] are width/height. Equal aspects -> full frame.
+ * Wider image than preview -> left/right cropped; taller image ->
+ * top/bottom cropped. Always centered (FILL_CENTER).
+ */
+fun fillCenterVisibleWindow(
+    previewAspect: Float, imageAspect: Float
+): FloatArray {
+    if (previewAspect <= 0f || imageAspect <= 0f)
+        return floatArrayOf(0f, 0f, 1f, 1f)
+    return if (imageAspect > previewAspect) {
+        val w = previewAspect / imageAspect
+        val l = (1f - w) / 2f
+        floatArrayOf(l, 0f, l + w, 1f)
+    } else {
+        val h = imageAspect / previewAspect
+        val t = (1f - h) / 2f
+        floatArrayOf(0f, t, 1f, t + h)
+    }
+}
+
+/** Box in preview fractions -> box in upright-image fractions. */
+fun previewBoxToImageBox(
+    box: FloatArray, previewAspect: Float, imageAspect: Float
+): FloatArray {
+    val win = fillCenterVisibleWindow(previewAspect, imageAspect)
+    return floatArrayOf(
+        win[0] + box[0] * (win[2] - win[0]),
+        win[1] + box[1] * (win[3] - win[1]),
+        win[0] + box[2] * (win[2] - win[0]),
+        win[1] + box[3] * (win[3] - win[1])
+    )
+}
+
+/** Inverse of [previewBoxToImageBox] (for the detected-line overlay). */
+fun imageBoxToPreviewBox(
+    box: FloatArray, previewAspect: Float, imageAspect: Float
+): FloatArray {
+    val win = fillCenterVisibleWindow(previewAspect, imageAspect)
+    val w = win[2] - win[0]; val h = win[3] - win[1]
+    return floatArrayOf(
+        (box[0] - win[0]) / w, (box[1] - win[1]) / h,
+        (box[2] - win[0]) / w, (box[3] - win[1]) / h
+    )
+}
+
+/**
+ * Rotate a fraction point (x,y) clockwise by [degrees] (quarter
+ * turns) — the point map for an image rotated CW. Sensor->upright
+ * uses rotationDegrees; upright->sensor uses its inverse.
+ */
+fun rotateFractionPoint(x: Float, y: Float, degrees: Int): FloatArray =
+    when (((degrees % 360) + 360) % 360) {
+        90 -> floatArrayOf(1f - y, x)
+        180 -> floatArrayOf(1f - x, 1f - y)
+        270 -> floatArrayOf(y, 1f - x)
+        else -> floatArrayOf(x, y)
+    }
+
+/** Rotate a fraction box clockwise by [degrees] (quarter turns). */
+fun rotateFractionBox(box: FloatArray, degrees: Int): FloatArray {
+    val a = rotateFractionPoint(box[0], box[1], degrees)
+    val b = rotateFractionPoint(box[2], box[3], degrees)
+    return floatArrayOf(
+        minOf(a[0], b[0]), minOf(a[1], b[1]),
+        maxOf(a[0], b[0]), maxOf(a[1], b[1]))
+}
+
+/**
+ * Exact sensor crop fractions for the visible scan [box]:
+ * preview fractions -> upright-image fractions (FILL_CENTER window)
+ * -> padded slightly beyond the box (edge characters OCR poorly
+ * when clipped; pad is proportional to box size, min ~1% of frame)
+ * -> sensor fractions for [rotationDegrees]. [imageAspect] is the
+ * UPRIGHT analysis image aspect (w/h after rotation).
+ */
+fun accurateSensorCropFractions(
+    box: FloatArray, previewAspect: Float, imageAspect: Float,
+    rotationDegrees: Int
+): FloatArray {
+    val img = previewBoxToImageBox(box, previewAspect, imageAspect)
+    val padX = maxOf(0.008f, (img[2] - img[0]) * 0.03f)
+    val padY = maxOf(0.012f, (img[3] - img[1]) * 0.10f)
+    return sensorCropFractions(img, rotationDegrees, padX, padY)
+}
+
+/**
+ * Map an ML Kit line bounding box back to preview fractions for the
+ * detected-line overlay (proves box/crop alignment on screen).
+ * [line] is fractions of the OCR image ML Kit saw (the cropped
+ * bitmap rotated by [ocrRotation]); [cropSensor] is the crop in
+ * sensor fractions; [rotationDegrees] is sensor->upright.
+ * Chain: OCR crop -> sensor crop -> sensor frame -> upright frame
+ * -> preview (FILL_CENTER window inverse).
+ */
+fun ocrLineToPreviewBox(
+    line: FloatArray, cropSensor: FloatArray, ocrRotation: Int,
+    rotationDegrees: Int, previewAspect: Float, imageAspect: Float
+): FloatArray {
+    // ML Kit coords are the crop rotated CW by ocrRotation; undo it.
+    val inCrop = rotateFractionBox(line, 360 - ocrRotation)
+    val sensor = floatArrayOf(
+        cropSensor[0] + inCrop[0] * (cropSensor[2] - cropSensor[0]),
+        cropSensor[1] + inCrop[1] * (cropSensor[3] - cropSensor[1]),
+        cropSensor[0] + inCrop[2] * (cropSensor[2] - cropSensor[0]),
+        cropSensor[1] + inCrop[3] * (cropSensor[3] - cropSensor[1])
+    )
+    val upright = rotateFractionBox(sensor, rotationDegrees)
+    return imageBoxToPreviewBox(upright, previewAspect, imageAspect)
+}
+
+/**
+ * 1-second display cadence (Tester feedback: refresh "every 1 second not every
+ * instant"). OCR/stabilization still run fast internally; the
+ * SCREEN updates at most once per [intervalMs]. First update shows
+ * immediately (no blank first second), then latest-wins queue:
+ * offers inside the window replace the pending value and only the
+ * newest is applied at the next tick — intermediate flicker never
+ * reaches the screen. User actions (photo/gallery/scan-again) call
+ * [reset] + apply directly, bypassing the cadence.
+ */
+class DisplayCadence<T>(private val intervalMs: Long = 1000L) {
+    private var lastAppliedMs: Long? = null
+    private var pending: T? = null
+
+    /** Offer a new display value. Returns it when due now, else
+     *  queues it (latest wins) and returns null. */
+    fun offer(value: T, nowMs: Long): T? {
+        val last = lastAppliedMs
+        if (last == null || nowMs - last >= intervalMs) {
+            lastAppliedMs = nowMs; pending = null
+            return value
+        }
+        pending = value
+        return null
+    }
+
+    /** Tick: returns the queued value once the interval elapsed. */
+    fun poll(nowMs: Long): T? {
+        val p = pending ?: return null
+        val last = lastAppliedMs
+        if (last != null && nowMs - last < intervalMs) return null
+        pending = null; lastAppliedMs = nowMs
+        return p
+    }
+
+    val hasPending: Boolean get() = pending != null
+
+    /** Drop queued value; next offer may apply after [nowMs] +
+     *  interval if [restartWindow], else immediately. */
+    fun reset(nowMs: Long, restartWindow: Boolean = false) {
+        pending = null
+        lastAppliedMs = if (restartWindow) nowMs else null
+    }
+}
+
+/**
+ * v0.6 SEEN auto-shrink: font size (sp) for the recognized-line
+ * chips by total character count. Short lines stay large; long
+ * lines step down so FlowRow wraps them within the padding in
+ * ~3 lines instead of clipping at the screen edges.
+ */
+fun seenFontSizeSp(charCount: Int): Int = when {
+    charCount <= 12 -> 26
+    charCount <= 20 -> 22
+    charCount <= 34 -> 19
+    else -> 17
+}

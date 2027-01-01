@@ -20,9 +20,13 @@ meaning appears below in real time.
   gallery OCR
 - Tap any recognized word for its dictionary entry; listen with
   on-device text-to-speech; save words and review scan history
-- **Fully offline**: bundled on-device Chinese OCR model and a
-  125,674-entry CC-CEDICT dictionary. No internet permission —
-  the only permission is the camera. Works in airplane mode.
+- **Offline scanning**: bundled on-device Chinese OCR model and a
+  125,674-entry CC-CEDICT dictionary. Sign in once (Google or
+  email), then scanning works in airplane mode. Your scans,
+  history and saved words stay on your phone — never uploaded.
+  Internet is used only for sign-in, account dates, and checking
+  for app updates.
+- **First-time demo** after sign-in, replayable anytime
 - Minimalist geometric design, dark mode
 
 KanDong pairs with TingDong 聽懂 (understand by listening) and
@@ -38,8 +42,12 @@ installing from your browser) from
 
 Kotlin + Jetpack Compose, CameraX, ML Kit Text Recognition
 (Chinese, bundled model). Open in Android Studio or build with
-Gradle (`./gradlew assembleDebug`). Note: the bundled dictionary
-asset `app/src/main/assets/cedict.tsv.gz` is CC-CEDICT data
-(see THIRD_PARTY_NOTICES.md).
+Gradle (`./gradlew assembleDebug`). Accounts use Firebase Auth +
+Firestore via REST; copy
+`app/src/main/assets/firebase-config.json.example` to
+`firebase-config.json` with your own Firebase project values
+(the real config is gitignored and never committed). Note: the
+bundled dictionary asset `app/src/main/assets/cedict.tsv.gz` is
+CC-CEDICT data (see THIRD_PARTY_NOTICES.md).
 
 There's more ahead. 👀

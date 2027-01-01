@@ -9,7 +9,7 @@ android {
     defaultConfig {
         applicationId = "com.josh.kandong"
         minSdk = 26; targetSdk = 35
-        versionCode = 3; versionName = "0.3"
+        versionCode = 10; versionName = "0.10-public"
     }
     buildTypes { release { isMinifyEnabled = false } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
@@ -35,5 +35,14 @@ dependencies {
     // Bundled Chinese OCR model: no download, works offline/airplane mode.
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    // Public build only at runtime (sign-up gate): Credential
+    // Manager Google sign-in, same pins as TingDong. Owner build
+    // compiles the code but never reaches it (no public-build.json
+    // asset, no INTERNET permission). Public APK is produced by
+    // scripts/manual_build.py --public (injects public-build.json
+    // + firebase-config.json + INTERNET, sanitized examples).
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     testImplementation("junit:junit:4.13.2")
 }

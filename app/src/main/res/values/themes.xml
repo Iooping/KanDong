@@ -1,3 +1,3 @@
 <resources><style name="Theme.KanDong" parent="android:Theme.Material.Light.NoActionBar">
 <item name="android:statusBarColor">#FAF7F1</item><item name="android:navigationBarColor">#FAF7F1</item>
-<item name="android:windowLightStatusBar">true</item></style></resources>
+<item name="android:windowLightStatusBar">true</item><item name="android:windowBackground">#FAF7F1</item></style></resources>

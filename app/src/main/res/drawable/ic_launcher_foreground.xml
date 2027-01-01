@@ -1,8 +1,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- KanDong 看懂: one mark on a strict grid. Deep-blue square,
-         cream scan corners, single amber center dot. Sharp, geometric. -->
-    <path android:fillColor="#1B3A8F" android:pathData="M18,18 L90,18 L90,90 L18,90 Z"/>
+    <!-- KanDong 看懂: Dong series icon — deep-blue rounded-square
+         field (12-unit radius on the 108 grid), cream scan corners,
+         single amber center dot. Geometric, generous negative space. -->
+    <path android:fillColor="#1B3A8F" android:pathData="M30,18 L78,18 A12,12 0 0,1 90,30 L90,78 A12,12 0 0,1 78,90 L30,90 A12,12 0 0,1 18,78 L18,30 A12,12 0 0,1 30,18 Z"/>
     <path android:fillColor="#FAF7F1" android:pathData="M30,30 L48,30 L48,36 L36,36 L36,48 L30,48 Z"/>
     <path android:fillColor="#FAF7F1" android:pathData="M60,30 L78,30 L78,48 L72,48 L72,36 L60,36 Z"/>
     <path android:fillColor="#FAF7F1" android:pathData="M30,60 L36,60 L36,72 L48,72 L48,78 L30,78 Z"/>

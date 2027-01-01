@@ -279,14 +279,14 @@
    "exampleZh": "夜市很熱鬧。",
    "examplePinyin": "Yèshì hěn rènào.",
    "exampleEn": "The night market is lively.",
-   "usage": "熱鬧 (rènào) = lively/bustling — not 旅行 (lǚxíng, trip)."
+   "usage": "熱鬧 (rènào) = lively/bustling — not 旅行 (lǚxíng, trip). Don't mix them up!"
   },
   {
    "zh": "大學",
    "source": "curated",
-   "exampleZh": "我在正修科技大學學中文。",
-   "examplePinyin": "Wǒ zài Zhèngxiū Kējì Dàxué xué Zhōngwén.",
-   "exampleEn": "I study Chinese at Cheng Shiu University.",
+   "exampleZh": "我在大學學中文。",
+   "examplePinyin": "Wǒ zài dàxué xué Zhōngwén.",
+   "exampleEn": "I study Chinese at university.",
    "usage": "大學 = university. 科技大學 = university of science and technology."
   },
   {
@@ -807,7 +807,7 @@
    "exampleZh": "高雄的天氣很熱。",
    "examplePinyin": "Gāoxióng de tiānqì hěn rè.",
    "exampleEn": "Kaohsiung weather is hot.",
-   "usage": "Your city! 高雄捷運 = Kaohsiung MRT (KMRT)."
+   "usage": "高雄捷運 = Kaohsiung MRT (KMRT)."
   }
  ],
  "corpus": [
@@ -837,9 +837,9 @@
    "en": "What's your name?"
   },
   {
-   "zh": "我叫柯亞哲",
-   "pinyin": "wǒ jiào Kē Yà zhé",
-   "en": "My name is Ke Yazhe"
+   "zh": "我叫小明",
+   "pinyin": "wǒ jiào Xiǎo Míng",
+   "en": "My name is Xiao Ming"
   },
   {
    "zh": "很高興認識你",
@@ -1172,9 +1172,9 @@
    "en": "Hi, what's your name?"
   },
   {
-   "zh": "我叫柯亞哲。",
-   "pinyin": "wǒ jiào Kē Yà zhé",
-   "en": "I'm Ke Yazhe."
+   "zh": "我叫小明。",
+   "pinyin": "wǒ jiào Xiǎo Míng",
+   "en": "I'm Xiao Ming."
   },
   {
    "zh": "你從哪裡來？",

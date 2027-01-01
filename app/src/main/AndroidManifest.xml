@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Fully offline: CAMERA only. No INTERNET permission at all;
-         the build strips INTERNET/ACCESS_NETWORK_STATE that ML Kit's
-         metrics transport library would otherwise merge in. -->
+    <!-- Public build: CAMERA for scanning; INTERNET +
+         ACCESS_NETWORK_STATE only for sign-in, account sync and
+         the update check. OCR/dictionary/history/saved words
+         work fully offline and are never uploaded. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <queries>
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>

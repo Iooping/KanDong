@@ -4,3 +4,5 @@ dist/
 .gradle/
 local.properties
 *.apk
+firebase-config.json
+owner-build.json

@@ -1,12 +1,18 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- KanDong 看懂: Dong series icon — deep-blue rounded-square
-         field (12-unit radius on the 108 grid), cream scan corners,
-         single amber center dot. Geometric, generous negative space. -->
-    <path android:fillColor="#1B3A8F" android:pathData="M30,18 L78,18 A12,12 0 0,1 90,30 L90,78 A12,12 0 0,1 78,90 L30,90 A12,12 0 0,1 18,78 L18,30 A12,12 0 0,1 30,18 Z"/>
-    <path android:fillColor="#FAF7F1" android:pathData="M30,30 L48,30 L48,36 L36,36 L36,48 L30,48 Z"/>
-    <path android:fillColor="#FAF7F1" android:pathData="M60,30 L78,30 L78,48 L72,48 L72,36 L60,36 Z"/>
-    <path android:fillColor="#FAF7F1" android:pathData="M30,60 L36,60 L36,72 L48,72 L48,78 L30,78 Z"/>
-    <path android:fillColor="#FAF7F1" android:pathData="M72,60 L78,60 L78,78 L60,78 L60,72 L72,72 Z"/>
-    <path android:fillColor="#F5B544" android:pathData="M54,54 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"/>
+    <!-- KanDong: Dong series icon, common spec exactly: 108 grid,
+         deep-blue #1B3A8F field full-bleed with 12dp corner radius
+         (same all trio; adaptive background is the same deep blue,
+         so no cream halo makes the corners read curved), cream
+         #FAF7F1 scan-corner glyph in the central 54dp box
+         (27dp padding all round), sharp square L brackets
+         (6dp stroke, square caps, no curves), ONE bright amber
+         #F5B544 accent: a sharp 12dp square (2 stroke units),
+         not a round dot. -->
+    <path android:fillColor="#1B3A8F" android:pathData="M12,0 L96,0 A12,12 0 0,1 108,12 L108,96 A12,12 0 0,1 96,108 L12,108 A12,12 0 0,1 0,96 L0,12 A12,12 0 0,1 12,0 Z"/>
+    <path android:fillColor="#FAF7F1" android:pathData="M27,27 L45,27 L45,33 L33,33 L33,45 L27,45 Z"/>
+    <path android:fillColor="#FAF7F1" android:pathData="M63,27 L81,27 L81,45 L75,45 L75,33 L63,33 Z"/>
+    <path android:fillColor="#FAF7F1" android:pathData="M27,63 L33,63 L33,75 L45,75 L45,81 L27,81 Z"/>
+    <path android:fillColor="#FAF7F1" android:pathData="M75,63 L81,63 L81,81 L63,81 L63,75 L75,75 Z"/>
+    <path android:fillColor="#F5B544" android:pathData="M48,48 L60,48 L60,60 L48,60 Z"/>
 </vector>

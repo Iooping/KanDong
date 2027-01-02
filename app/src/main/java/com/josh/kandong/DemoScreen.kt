@@ -118,7 +118,7 @@ fun DemoScreen(th: Theme, onFinish: () -> Unit) {
         Row(Modifier.fillMaxWidth().height(48.dp),
             verticalAlignment = Alignment.CenterVertically) {
             DemoButton(th, "Skip", primary = false,
-                modifier = Modifier.width(88.dp).fillMaxHeight()) { onFinish() }
+                modifier = Modifier.width(96.dp).fillMaxHeight()) { onFinish() }
             // Progress dots (sharp squares per series design);
             // tapping a dot jumps to that step.
             Row(Modifier.weight(1f),
@@ -129,17 +129,16 @@ fun DemoScreen(th: Theme, onFinish: () -> Unit) {
                         Modifier.size(28.dp).clickable { step = i },
                         contentAlignment = Alignment.Center
                     ) {
-                        Box(Modifier.size(if (i == step) 10.dp else 8.dp)
+                        Box(Modifier.size(8.dp)
                             .background(
-                                if (i == step) th.amber else th.hairline,
-                                RoundedCornerShape(2.dp)))
+                                if (i == step) th.amber else th.hairline))
                     }
                 }
             }
             DemoButton(th,
                 if (demoIsLastStep(step)) "Done" else "Next",
                 primary = true,
-                modifier = Modifier.width(104.dp).fillMaxHeight()) {
+                modifier = Modifier.width(96.dp).fillMaxHeight()) {
                 if (demoIsLastStep(step)) onFinish()
                 else step = demoNextStep(step)
             }
@@ -173,7 +172,7 @@ private fun DemoFeedback(th: Theme, done: Boolean, text: String) {
     Text(text, fontSize = 13.sp, maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         color = if (done) th.success else th.muted,
-        modifier = Modifier.heightIn(min = 34.dp).padding(top = 10.dp))
+        modifier = Modifier.heightIn(min = 34.dp).padding(top = 12.dp))
 }
 
 // Step 1: drag the sample box / its corners over sample lines.
@@ -319,7 +318,7 @@ private fun DemoMeaningStage(
                     fontWeight = FontWeight.SemiBold, color = th.ink,
                     maxLines = 1, softWrap = false,
                     modifier = Modifier.widthIn(max = 168.dp))
-                Spacer(Modifier.width(14.dp))
+                Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(selected.pinyin, fontSize = 16.sp,
                         color = th.primary, maxLines = 1, softWrap = false)
@@ -371,7 +370,7 @@ private fun DemoHistoryStage(
         } else {
             demoHistory.forEach { record ->
                 Row(
-                    Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                    Modifier.fillMaxWidth().padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(record.word, fontSize = 19.sp,
@@ -380,7 +379,7 @@ private fun DemoHistoryStage(
                     if (record.count > 1) Text(" ×${record.count}",
                         fontSize = 13.sp, color = th.muted,
                         maxLines = 1, softWrap = false)
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(12.dp))
                     Text("${record.pinyin} · ${record.en}",
                         fontSize = 12.sp, color = th.muted,
                         maxLines = 1, softWrap = false,

@@ -9,7 +9,7 @@ android {
     defaultConfig {
         applicationId = "com.josh.kandong"
         minSdk = 26; targetSdk = 35
-        versionCode = 10; versionName = "0.10-public"
+        versionCode = 11; versionName = "0.11-public"
     }
     buildTypes { release { isMinifyEnabled = false } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

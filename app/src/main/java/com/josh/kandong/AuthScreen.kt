@@ -36,6 +36,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -123,7 +124,7 @@ fun AuthScreen(th: Theme, onSignedIn: (AuthSession) -> Unit) {
     }
 
     Column(
-        Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
+        Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.Center
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -147,17 +148,19 @@ fun AuthScreen(th: Theme, onSignedIn: (AuthSession) -> Unit) {
 
         // Sign in | Create account segmented control.
         Row(Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(6.dp))
             .border(1.dp, th.hairline, RoundedCornerShape(6.dp))) {
             listOf(false to "Sign in", true to "Create account")
                 .forEach { (mode, label) ->
                     val sel = createMode == mode
-                    Box(Modifier.weight(1f).height(42.dp)
+                    Box(Modifier.weight(1f).height(46.dp)
                         .background(if (sel) th.primary else th.card)
                         .clickable(enabled = !busy) {
                             createMode = mode; error = null; notice = null
                         },
                         contentAlignment = Alignment.Center) {
-                        Text(label, fontSize = 14.sp,
+                        Text(label, fontSize = 14.sp, maxLines = 1,
+                            softWrap = false,
                             fontWeight = if (sel) FontWeight.SemiBold
                                 else FontWeight.Normal,
                             color = if (sel) th.onPrimary else th.muted)
@@ -209,7 +212,7 @@ fun AuthScreen(th: Theme, onSignedIn: (AuthSession) -> Unit) {
             fontSize = 11.sp, color = th.muted,
             modifier = Modifier.padding(top = 4.dp))
 
-        Row(Modifier.fillMaxWidth().padding(top = 6.dp)
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp)
             .clickable(enabled = !busy) { consent = !consent },
             verticalAlignment = Alignment.CenterVertically) {
             Checkbox(consent, { consent = it }, enabled = !busy,
@@ -225,11 +228,11 @@ fun AuthScreen(th: Theme, onSignedIn: (AuthSession) -> Unit) {
 
         error?.let {
             Text(it, fontSize = 13.sp, color = th.danger,
-                modifier = Modifier.padding(top = 6.dp))
+                modifier = Modifier.padding(top = 8.dp))
         }
         notice?.let {
             Text(it, fontSize = 13.sp, color = th.success,
-                modifier = Modifier.padding(top = 6.dp))
+                modifier = Modifier.padding(top = 8.dp))
         }
 
         Spacer(Modifier.height(12.dp))
@@ -240,7 +243,8 @@ fun AuthScreen(th: Theme, onSignedIn: (AuthSession) -> Unit) {
             modifier = Modifier.fillMaxWidth().height(48.dp)) {
             Text(if (busy) "Please wait…"
                 else if (createMode) "Create account" else "Sign in",
-                fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                maxLines = 1, softWrap = false)
         }
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = { submitGoogle() }, enabled = !busy,
@@ -251,7 +255,8 @@ fun AuthScreen(th: Theme, onSignedIn: (AuthSession) -> Unit) {
             Text("G", fontSize = 16.sp, fontWeight = FontWeight.Bold,
                 color = th.primary)
             Spacer(Modifier.width(8.dp))
-            Text("Continue with Google", fontSize = 15.sp)
+            Text("Continue with Google", fontSize = 15.sp,
+                maxLines = 1, softWrap = false)
         }
         if (!createMode) {
             TextButton(onClick = {
@@ -269,7 +274,8 @@ fun AuthScreen(th: Theme, onSignedIn: (AuthSession) -> Unit) {
                 }
             }, enabled = !busy,
                 modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                Text("Forgot password?", fontSize = 13.sp, color = th.primary)
+                Text("Forgot password?", fontSize = 13.sp,
+                    color = th.primary, maxLines = 1, softWrap = false)
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -319,13 +325,13 @@ fun AccountDialog(
                     AuthValidation.providerLabel(session.provider) +
                     " · KanDong $version",
                     fontSize = 12.sp, color = th.muted)
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
                 Text("We store only your name, email and account " +
                     "dates. Scans, history and saved words stay " +
                     "on this phone.",
                     fontSize = 12.sp, color = th.muted)
                 if (confirmingDelete) {
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(12.dp))
                     Text("Delete your account for good? Your " +
                         "account details are removed. Words saved " +
                         "on this phone stay on this phone.",

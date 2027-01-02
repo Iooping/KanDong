@@ -7,6 +7,10 @@ character scanner for Traditional Chinese, in the style of Pleco's
 live OCR: point the camera at a sign, menu, or textbook page and the
 meaning appears below in real time.
 
+**Latest: v0.11** (versionCode 11) — series consistency update:
+sharp icon corners and styling now match TingDong and XueDong
+exactly (styling only, no feature change).
+
 ## Features
 
 - **Live camera scan** with a freely adjustable scan box — drag any

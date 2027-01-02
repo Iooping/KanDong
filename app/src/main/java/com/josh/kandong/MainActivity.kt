@@ -87,6 +87,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -239,6 +240,7 @@ fun KanDongApp() {
             surface = th.card, onSurface = th.ink,
             surfaceVariant = th.card, onSurfaceVariant = th.muted,
             outline = th.hairline, tertiary = th.amber,
+            secondary = th.primary, onSecondary = th.onPrimary,
             error = th.danger
         ) else lightColorScheme(
             primary = th.primary, onPrimary = th.onPrimary,
@@ -246,6 +248,7 @@ fun KanDongApp() {
             surface = th.card, onSurface = th.ink,
             surfaceVariant = th.warm, onSurfaceVariant = th.muted,
             outline = th.hairline, tertiary = th.amber,
+            secondary = th.primary, onSecondary = th.onPrimary,
             error = th.danger
         )
     ) {
@@ -316,12 +319,14 @@ fun KanDongApp() {
 @Composable
 internal fun LogoMark(th: Theme, size: Int = 34) {
     Canvas(Modifier.size(size.dp)) {
-        val u = this.size.minDimension / 6f
-        drawRoundRect(Pal.DeepBlue, Offset(0f, 0f), Size(6 * u, 6 * u),
-            CornerRadius(u * 2f / 3f, u * 2f / 3f))
-        // scan corners (cream) + amber center dot — geometric, sharp
-        val c = Pal.Cream; val w = u * 0.55f; val L = u * 1.5f
-        val inset = u * 0.9f; val far = 6 * u - inset
+        // Exact launcher-icon geometry on the 108 grid, scaled:
+        // field radius 12, glyph central 54 (27 padding), 6 stroke,
+        // 18 arms, one sharp 12 amber square accent (no round dot).
+        val u = this.size.minDimension / 108f
+        drawRoundRect(Pal.DeepBlue, Offset(0f, 0f),
+            Size(108 * u, 108 * u), CornerRadius(12 * u, 12 * u))
+        val c = Pal.Cream; val w = 6 * u; val L = 18 * u
+        val inset = 27 * u; val far = 81 * u
         // TL
         drawRect(c, Offset(inset, inset), Size(L, w))
         drawRect(c, Offset(inset, inset), Size(w, L))
@@ -334,7 +339,8 @@ internal fun LogoMark(th: Theme, size: Int = 34) {
         // BR
         drawRect(c, Offset(far - L, far - w), Size(L, w))
         drawRect(c, Offset(far - w, far - L), Size(w, L))
-        drawCircle(Pal.AmberDark, u * 0.62f, Offset(3 * u, 3 * u))
+        drawRect(Pal.AmberDark, Offset(48 * u, 48 * u),
+            Size(12 * u, 12 * u))
     }
 }
 
@@ -366,16 +372,17 @@ private fun Header(
             Spacer(Modifier.weight(1f))
             // Public build: account (sign out / delete).
             if (onAccount != null) {
-                Text("◉", fontSize = 20.sp, color = Pal.AmberDark,
+                Text("◉", fontSize = 20.sp,
+                    color = if (dark) Pal.InkDark else Pal.Cream,
                     modifier = Modifier.clickable { onAccount() }
                         .padding(8.dp))
             }
             // Help: replay the first-time demo (v0.10).
             Text("?", fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
-                color = Pal.AmberDark,
+                color = if (dark) Pal.InkDark else Pal.Cream,
                 modifier = Modifier.clickable { onHelp() }.padding(8.dp))
             Text(if (dark) "☀" else "◐", fontSize = 20.sp,
-                color = Pal.AmberDark,
+                color = if (dark) Pal.InkDark else Pal.Cream,
                 modifier = Modifier.clickable { onDark() }.padding(8.dp))
         }
         Box(Modifier.fillMaxWidth().height(1.dp)
@@ -805,14 +812,15 @@ private fun ScanScreen(
                     .widthIn(max = 300.dp)
                     .background(Pal.Navy.copy(alpha = 0.78f),
                         RoundedCornerShape(6.dp))
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (provisional.isNotEmpty() && !isStable) {
                         LinearProgressIndicator(
                             Modifier.width(24.dp).height(4.dp),
                             color = Pal.AmberDark,
-                            trackColor = Pal.HairlineDark)
+                            trackColor = Pal.HairlineDark,
+                            strokeCap = StrokeCap.Square)
                         Spacer(Modifier.width(6.dp))
                     }
                     Text(
@@ -1115,7 +1123,7 @@ private fun WordPanel(
                 fontWeight = FontWeight.SemiBold, color = th.ink,
                 maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = 168.dp))
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(entry.pinyin, fontSize = 16.sp, color = th.primary,
                     maxLines = if (expanded) 3 else 1,
@@ -1479,7 +1487,7 @@ internal fun FilterChips(
     th: Theme, labels: List<String>, selected: Int, onSelect: (Int) -> Unit
 ) {
     // Series segment: hairline container, selected = primary fill.
-    Row(Modifier.fillMaxWidth().height(40.dp)
+    Row(Modifier.fillMaxWidth().height(46.dp)
         .clip(RoundedCornerShape(6.dp))
         .background(th.card)
         .border(1.dp, th.hairline, RoundedCornerShape(6.dp))) {
@@ -1600,7 +1608,8 @@ private fun SavedScreen(
             Text(if (store.saved.isEmpty())
                 "No saved words yet. Scan a character and tap ☆ save."
                 else "Nothing matches “$query”.",
-                color = th.muted, fontSize = 15.sp)
+                color = th.muted, fontSize = 14.sp,
+                modifier = Modifier.padding(vertical = 12.dp))
         }
         LazyColumn(Modifier.weight(1f)) {
             items(rows, key = { it.zh }) { w ->
@@ -1617,7 +1626,7 @@ private fun SavedScreen(
                             maxLines = 1, softWrap = false,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.widthIn(max = 150.dp))
-                        Spacer(Modifier.width(10.dp))
+                        Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text("${w.pinyin} · ${w.zhuyin}", fontSize = 12.sp,
                                 color = th.primary, maxLines = 1,
@@ -1750,7 +1759,8 @@ private fun HistoryScreen(
                 "No history yet. Tap a scanned word to add it " +
                     "here — scanning alone does not record."
                 else "Nothing matches this search/filter.",
-                color = th.muted, fontSize = 15.sp)
+                color = th.muted, fontSize = 14.sp,
+                modifier = Modifier.padding(vertical = 12.dp))
         }
         LazyColumn(Modifier.weight(1f)) {
             groups.forEach { (group, rows) ->
@@ -1762,7 +1772,7 @@ private fun HistoryScreen(
                                 groupTouched = true
                                 openGroup = if (groupOpen) null else group
                             }
-                            .padding(vertical = 10.dp),
+                            .padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(group.label, fontSize = 14.sp,
@@ -1832,7 +1842,7 @@ private fun HistoryRow(
                 Text(sourceGlyph(h.source), fontSize = 17.sp,
                     color = th.primary)
             }
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(word, fontSize = 19.sp,
@@ -1928,7 +1938,7 @@ private fun CrashLogRow(th: Theme) {
     val log = remember { CrashLog.read(context) }
     if (log == null) return
     var show by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
         Row {
             Text("Last crash log saved", fontSize = 13.sp, color = th.danger)
             Spacer(Modifier.weight(1f))

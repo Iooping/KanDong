@@ -1,6 +1,6 @@
 {
-  "versionCode": 10,
-  "versionName": "0.10",
+  "versionCode": 11,
+  "versionName": "0.11",
   "url": "https://github.com/Iooping/KanDong/releases",
-  "notes": "First public release: sign-up, offline scan, demo."
+  "notes": "Series consistency update: sharp icon corners and styling now match TingDong and XueDong exactly. Sign up once with Google or email, then scan Traditional Chinese offline with the camera: pinyin, zhuyin, meaning, selection-based history, first-time demo."
 }
